@@ -7,16 +7,16 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="description" content="Thắp Sáng Hành Trình Mới 2027 — Trường Đại học Thành Đông. Gieo quẻ & nhận lời chúc may mắn đầu xuân." />
-  <meta property="og:title" content="Thắp Sáng Hành Trình Mới 2027 — Quẻ May Mắn Đầu Xuân" />
+  <meta name="description" content="TDU - Thắp Sáng Hành Trình Mới 2027 — Trường Đại học Thành Đông. Gieo quẻ & nhận lời chúc may mắn đầu xuân." />
+  <meta property="og:title" content="TDU - Thắp Sáng Hành Trình Mới 2027 — Quẻ May Mắn Đầu Xuân" />
   <meta property="og:description" content="Chạm mở phong bao lì xì để nhận quẻ may mắn đầu xuân 2027 dành riêng cho bạn." />
   <meta property="og:type" content="website" />
-  <title>Thắp Sáng Hành Trình Mới 2027 — Quẻ May Mắn Đầu Xuân</title>
+  <title>TDU - Thắp Sáng Hành Trình Mới 2027 — Quẻ May Mắn Đầu Xuân</title>
 
   <!-- Tối ưu tải font nhanh trên 4G/5G với fallback hệ thống đẹp sẵn -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Kaushan+Script&family=Pattaya&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600;1,800&display=swap" rel="stylesheet" />
 
   <style>
     :root {
@@ -86,7 +86,7 @@
       z-index: 1;
     }
 
-    /* Khung ứng dụng Mobile-first Responsive */
+    /* Khung ứng dụng Mobile-first Responsive (dùng Container Query để tự co giãn chuẩn xác) */
     .app-shell {
       position: relative;
       z-index: 2;
@@ -97,6 +97,7 @@
       flex-direction: column;
       align-items: center;
       gap: clamp(12px, 2.4vw, 18px);
+      container-type: inline-size;
     }
 
     /* Thanh trên cùng: Logo + tên Trường (2 dòng) + nút âm thanh */
@@ -139,9 +140,10 @@
 
     .school-ministry {
       font-family: var(--font-serif);
-      font-size: clamp(0.68rem, 2.7vw, 0.82rem);
+      font-size: clamp(0.62rem, 2.6vw, 0.86rem);
+      font-size: clamp(0.62rem, 2.75cqi, 0.88rem);
       font-weight: 700;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.04em;
       color: var(--gold-1);
       text-transform: uppercase;
       text-shadow: 0 1px 6px rgba(30, 0, 2, 0.7);
@@ -150,9 +152,10 @@
 
     .school-name {
       font-family: var(--font-serif);
-      font-size: clamp(0.76rem, 3.1vw, 0.94rem);
+      font-size: clamp(0.7rem, 3vw, 1rem);
+      font-size: clamp(0.7rem, 3.2cqi, 1.04rem);
       font-weight: 800;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.03em;
       background: linear-gradient(180deg, var(--gold-1) 0%, var(--gold-2) 60%, var(--gold-3) 100%);
       -webkit-background-clip: text;
       background-clip: text;
@@ -182,24 +185,120 @@
       transform: scale(0.96);
     }
 
-    /* Tiêu đề chính */
+    /* Tiêu đề TDU + Thắp Sáng Hành Trình Mới 2027 (2 tầng, font Pacifico mềm mại) */
     .hero-header {
+      width: 100%;
       text-align: center;
-      padding: 2px 6px;
+      padding: 2px 2px 0;
     }
 
-    .hero-title {
+    .gala-lockup {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto;
+      user-select: none;
+    }
+
+    .gala-tdu-row {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 0 2px;
+      padding: 0 24px;
+    }
+
+    .gala-tdu {
       font-family: var(--font-serif);
-      font-size: clamp(0.92rem, 4.15vw, 1.55rem);
+      font-size: clamp(2.2rem, 11vw, 3.6rem);
+      font-size: clamp(2.2rem, 12cqi, 3.9rem);
       font-weight: 800;
-      line-height: 1.24;
-      letter-spacing: 0.02em;
-      white-space: nowrap;
-      background: linear-gradient(180deg, var(--gold-1) 0%, var(--gold-2) 48%, var(--gold-3) 100%);
+      font-style: italic;
+      line-height: 0.96;
+      letter-spacing: 0.04em;
+      background: linear-gradient(180deg, #fffce8 0%, #ffe37d 52%, #eda528 100%);
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
-      filter: drop-shadow(0 2px 10px rgba(243, 206, 116, 0.22));
+      filter:
+        drop-shadow(0 1.5px 0 #7c080d)
+        drop-shadow(0 3px 0 #4a0407)
+        drop-shadow(0 6px 12px rgba(20, 0, 2, 0.65));
+      padding-right: 6px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .gala-star {
+      position: absolute;
+      right: -2px;
+      top: -8px;
+      width: clamp(28px, 8.8cqi, 44px);
+      height: clamp(28px, 8.8cqi, 44px);
+      z-index: 3;
+      filter: drop-shadow(0 2px 8px rgba(255, 222, 115, 0.72));
+    }
+
+    .gala-swoosh {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-48%, -44%);
+      width: min(86vw, 330px);
+      width: min(86cqi, 340px);
+      height: auto;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.85;
+    }
+
+    .gala-theme {
+      position: relative;
+      z-index: 2;
+      display: inline-flex;
+      align-items: baseline;
+      justify-content: center;
+      gap: 0.2em;
+      max-width: 100%;
+      font-family: "Pattaya", "Playfair Display", Georgia, cursive;
+      font-size: clamp(1.12rem, 5.55vw, 2.5rem);
+      font-size: clamp(1.12rem, 6.15cqi, 2.68rem);
+      font-weight: 400;
+      line-height: 1.24;
+      letter-spacing: 0.002em;
+      white-space: nowrap;
+      padding: 0 2px 4px;
+    }
+
+    .gala-theme-text {
+      background: linear-gradient(180deg, #fffce8 0%, #ffe37d 52%, #eda528 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter:
+        drop-shadow(0 1.5px 0 #7c080d)
+        drop-shadow(0 3px 0 #4a0407)
+        drop-shadow(0 6px 12px rgba(20, 0, 2, 0.65));
+    }
+
+    .gala-theme-year {
+      font-family: "Kaushan Script", "Pattaya", cursive;
+      font-size: 1.12em;
+      letter-spacing: 0.03em;
+      display: inline-block;
+      transform: rotate(-2deg);
+      background: linear-gradient(180deg, #fffce8 0%, #ffe37d 52%, #eda528 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter:
+        drop-shadow(0 1.5px 0 #7c080d)
+        drop-shadow(0 3px 0 #4a0407)
+        drop-shadow(0 6px 12px rgba(20, 0, 2, 0.65));
+      padding-right: 4px;
     }
 
     .hero-divider {
@@ -207,7 +306,7 @@
       align-items: center;
       justify-content: center;
       gap: 10px;
-      margin: 8px 0 6px;
+      margin: 6px 0 4px;
     }
 
     .hero-divider span {
@@ -340,6 +439,7 @@
       color: var(--text-soft);
       max-width: 290px;
       margin-bottom: 20px;
+      text-wrap: balance;
     }
 
     /* Nút chính vàng kim */
@@ -562,9 +662,12 @@
     /* Footer */
     .footer-note {
       text-align: center;
-      font-size: 0.75rem;
-      color: rgba(242, 216, 168, 0.62);
-      letter-spacing: 0.04em;
+      font-size: clamp(0.58rem, 2.75vw, 0.78rem);
+      font-size: clamp(0.58rem, 2.85cqi, 0.78rem);
+      line-height: 1.4;
+      color: rgba(242, 216, 168, 0.68);
+      letter-spacing: 0.015em;
+      white-space: nowrap;
     }
 
     /* Toast thông báo */
@@ -738,9 +841,6 @@
       body { padding: 28px 24px; }
       .app-shell { max-width: 540px; gap: 20px; }
       .school-logo { width: 52px; height: 52px; }
-      .school-ministry { font-size: 0.88rem; }
-      .school-name { font-size: 1.04rem; }
-      .hero-title { font-size: 1.7rem; }
       .hero-subtitle { font-size: 1rem; }
       .ornate-frame { padding: 12px; border-radius: 26px; }
       .ornate-inner { padding: 34px 32px 28px; border-radius: 18px; }
@@ -763,7 +863,6 @@
     /* Máy tính / Màn hình lớn (Desktop: >= 1024px) */
     @media (min-width: 1024px) {
       .app-shell { max-width: 600px; }
-      .hero-title { font-size: 1.92rem; }
       .ornate-inner { padding: 38px 40px 32px; }
       .wish-text { font-size: 1.3rem; }
       .modal-card { max-width: 460px; }
@@ -806,7 +905,36 @@
 
     <!-- Tiêu đề -->
     <header class="hero-header">
-      <h1 class="hero-title">THẮP SÁNG HÀNH TRÌNH MỚI 2027</h1>
+      <h1 class="gala-lockup" aria-label="TDU - Thắp Sáng Hành Trình Mới 2027">
+        <span class="gala-tdu-row">
+          <svg class="gala-swoosh" viewBox="0 0 360 110" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="swooshGold" x1="10" y1="80" x2="350" y2="25" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#ffd75e" stop-opacity="0"/>
+                <stop offset="0.35" stop-color="#ffe57f" stop-opacity="0.85"/>
+                <stop offset="0.75" stop-color="#ffca3a"/>
+                <stop offset="1" stop-color="#fff8d6"/>
+              </linearGradient>
+            </defs>
+            <path d="M12 88 C95 48, 225 18, 332 36 C348 40, 350 66, 312 82 C272 98, 210 100, 152 98 C230 92, 305 78, 322 54 C330 42, 312 36, 286 36 C210 36, 108 58, 12 88 Z" fill="url(#swooshGold)"/>
+          </svg>
+          <span class="gala-tdu">TDU</span>
+          <svg class="gala-star" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="starGold" x1="32" y1="4" x2="32" y2="60" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#fffbe2"/>
+                <stop offset="0.5" stop-color="#ffdc5e"/>
+                <stop offset="1" stop-color="#e89412"/>
+              </linearGradient>
+            </defs>
+            <path d="M32 4 L39.8 22.8 L60 24.5 L44.6 37.8 L49.3 57.6 L32 47 L14.7 57.6 L19.4 37.8 L4 24.5 L24.2 22.8 Z" fill="url(#starGold)" stroke="#fff7cf" stroke-width="1.5" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span class="gala-theme">
+          <span class="gala-theme-text">Thắp Sáng Hành Trình Mới</span>
+          <span class="gala-theme-year">2027</span>
+        </span>
+      </h1>
       <div class="hero-divider" aria-hidden="true">
         <span></span>
         <div class="diamond"></div>
@@ -878,7 +1006,7 @@
           </div>
 
           <p class="intro-note">
-            Chạm vào phong bao lì xì hoặc nhấn nút bên dưới để nhận <strong>1 quẻ may mắn duy nhất</strong> dành riêng cho bạn trong năm 2027.
+            Chạm vào phong bao lì xì hoặc nhấn nút bên dưới để gieo quẻ đầu xuân &amp; đón nhận lời chúc năm mới 2027.
           </p>
 
           <button id="btn-open" class="btn-primary" type="button">
@@ -913,8 +1041,8 @@
           </div>
 
           <div class="actions">
-            <button id="btn-share" class="btn-primary" type="button">
-              <span>📲 Chia Sẻ Quẻ Đầu Xuân</span>
+            <button id="btn-again" class="btn-primary" type="button">
+              <span>🧧 Nhận Lời Chúc Khác</span>
             </button>
 
             <div class="secondary-actions">
@@ -943,7 +1071,7 @@
     </section>
 
     <footer class="footer-note">
-      Chúc bạn một năm 2027 an khang, rực rỡ và trọn vẹn yêu thương ✦
+      Chúc bạn một năm 2027 an khang, rực rỡ và trọn vẹn yêu&nbsp;thương&nbsp;✦
     </footer>
   </main>
 
@@ -1225,12 +1353,227 @@
       ];
 
       /* =========================================================
-       * 2. KHÓA MỖI THIẾT BỊ CHỈ GIEO QUẺ 1 LẦN DUY NHẤT
-       *    (Lưu song song localStorage + Cookie để bền vững trên mobile)
+       * 1B. MỞ RỘNG LÊN ĐỦ 200 QUẺ ĐỘC BẢN (KHÔNG TRÙNG LẶP)
        * ========================================================= */
-      const STORAGE_KEY = "tet2027_fortune_locked_v1";
+      const EXTRA_POOLS = [
+        {
+          topic: "Bình An",
+          names: ["Thượng Cát", "Bình An", "An Lành", "Thuận An", "Thái Hòa", "An Định", "Tĩnh Tâm", "Cát Lành"],
+          openers: [
+            "Chúc bạn năm 2027 mỗi bước chân đều vững chãi,",
+            "Mong xuân mới mang đến cho bạn những ngày thật dịu êm,",
+            "Năm Đinh Mùi cầu chúc lòng bạn luôn thanh thản,",
+            "Chúc bạn đi qua bốn mùa 2027 thật nhẹ nhàng,",
+            "Nguyện chúc bạn và gia đình một năm mới yên ấm,",
+            "Mong mọi chặng đường phía trước của bạn đều sáng trong,"
+          ],
+          closers: [
+            "sóng gió dừng ngoài ngõ, chỉ còn bình yên và tiếng cười ở lại.",
+            "làm việc gì cũng thuận buồm xuôi gió, gặp gỡ toàn người tử tế.",
+            "tâm an trí sáng, mọi lo âu năm cũ đều hóa thành mây bay.",
+            "mỗi sớm mai thức dậy đều thấy cuộc đời dịu dàng và đáng mến.",
+            "gia đạo êm ấm thuận hòa, vạn dặm bình an và đủ đầy yêu thương."
+          ],
+          tips: [
+            "Dành 5 phút hít thở sâu và thả lỏng vai gáy vào sáng sớm.",
+            "Gửi một lời chúc bình an đến người thân đang ở xa.",
+            "Tắt thông báo điện thoại 30 phút để tận hưởng không khí xuân.",
+            "Thắp một nén hương thơm hoặc đặt chậu cây xanh nhỏ trên bàn.",
+            "Mỉm cười thật tươi với người đầu tiên bạn gặp trong ngày."
+          ]
+        },
+        {
+          topic: "Sức Khỏe",
+          names: ["An Khang", "Khang Thọ", "Cường Kiện", "Sinh Khí", "Thanh Xuân", "Bền Bỉ", "Tươi Trẻ", "Hưng Khang"],
+          openers: [
+            "Chúc bạn năm 2027 thân khỏe tâm an,",
+            "Xuân mới kính chúc bạn dồi dào sinh lực,",
+            "Mong năm Đinh Mùi mang lại cho bạn nguồn năng lượng căng tràn,",
+            "Chúc bạn suốt bốn mùa ăn ngon ngủ tròn giấc,",
+            "Cầu chúc bạn và người thân một năm mới khỏe mạnh bền bỉ,",
+            "Mong mỗi ngày trong năm 2027 của bạn đều nhẹ nhõm,"
+          ],
+          closers: [
+            "tinh thần phơi phới để tận hưởng trọn vẹn từng khoảnh khắc đẹp.",
+            "bệnh tật tránh xa, sức bền dẻo dai chinh phục mọi mục tiêu lớn.",
+            "nụ cười luôn rạng rỡ, thần thái tươi trẻ và tràn đầy sức sống.",
+            "cơ thể luôn cân bằng, trí óc minh mẫn và trái tim thật ấm áp.",
+            "bước chân luôn khỏe khoắn trên mọi hành trình mới đầy hứng khởi."
+          ],
+          tips: [
+            "Uống một ly nước ấm ngay khi thức dậy để khởi động ngày mới.",
+            "Đi bộ thư giãn 15 phút ngoài trời đón nắng sớm đầu xuân.",
+            "Ngủ sớm hơn 30 phút tối nay để nạp lại năng lượng trọn vẹn.",
+            "Tập vài động tác giãn cơ nhẹ giúp tinh thần tỉnh táo suốt ngày.",
+            "Bổ sung thêm trái cây tươi và rau xanh trong bữa ăn hôm nay."
+          ]
+        },
+        {
+          topic: "Học Tập",
+          names: ["Đăng Khoa", "Trí Tuệ", "Khai Trí", "Xuất Sắc", "Đỗ Đạt", "Tinh Thông", "Sáng Suốt", "Vươn Xa"],
+          openers: [
+            "Chúc bạn năm 2027 học đâu hiểu đó, trí tuệ mở mang,",
+            "Xuân mới chúc hành trình tri thức của bạn rực sáng,",
+            "Mong năm Đinh Mùi tiếp thêm cho bạn ngọn lửa đam mê học hỏi,",
+            "Chúc bạn mọi kỳ thi, đồ án và mục tiêu học tập đều hanh thông,",
+            "Kính chúc bạn một năm học mới bứt phá ngoạn mục,",
+            "Mong từng trang sách bạn mở trong năm 2027 đều mang lại ánh sáng,"
+          ],
+          closers: [
+            "điểm số rạng rỡ và mọi nỗ lực thầm lặng đều nở hoa trái ngọt.",
+            "gặp thầy hiền bạn tốt, tự tin tỏa sáng ở mọi sân chơi tri thức.",
+            "giữ vững bản lĩnh, làm chủ kỹ năng mới và tiến bước thật xa.",
+            "ý tưởng tuôn trào, học một hiểu mười và gặt hái thành tích đáng tự hào.",
+            "vững vàng kiến thức, mở rộng tầm nhìn và chạm tới ước mơ lớn."
+          ],
+          tips: [
+            "Khai bút đầu xuân bằng một mục tiêu học tập rõ ràng cho năm 2027.",
+            "Chọn một cuốn sách hay để đọc 10 trang đầu tiên trong tuần này.",
+            "Gửi lời chúc Tết tri ân đến thầy cô mà bạn luôn kính mến.",
+            "Ghi lại 1 kỹ năng mới bạn muốn chinh phục trong học kỳ tới.",
+            "Sắp xếp góc học tập thật gọn gàng để đón nguồn cảm hứng mới."
+          ]
+        },
+        {
+          topic: "Công Việc",
+          names: ["Đại Cát", "Thăng Tiến", "Hanh Thông", "Thành Công", "Khai Vận", "Đột Phá", "Tấn Tài", "Vinh Hiển"],
+          openers: [
+            "Chúc bạn năm 2027 sự nghiệp thăng hoa, cơ hội rộng mở,",
+            "Xuân Đinh Mùi chúc mọi dự án và kế hoạch của bạn đều thuận lợi,",
+            "Mong năm mới mang đến cho bạn quý nhân phù trợ và thời cơ vàng,",
+            "Chúc bạn công việc suôn sẻ, đồng nghiệp quý mến,",
+            "Năm 2027 chúc bạn tự tin bứt phá khỏi giới hạn cũ,",
+            "Mong từng nỗ lực của bạn trong năm mới đều được ghi nhận xứng đáng,"
+          ],
+          closers: [
+            "thành tựu nối tiếp thành tựu và vị thế ngày càng vững vàng.",
+            "ý tưởng sắc bén, quyết định sáng suốt và kết quả vượt mong đợi.",
+            "làm đâu thắng đó, tiến nhanh trên nấc thang sự nghiệp mơ ước.",
+            "gặp đúng người đồng hành, mở ra những chặng đường rực rỡ.",
+            "áp lực hóa thành động lực, gặt hái thật nhiều dấu ấn tự hào."
+          ],
+          tips: [
+            "Viết xuống 3 cột mốc quan trọng nhất bạn muốn đạt trong năm 2027.",
+            "Chủ động gửi lời chúc đầu năm tới một cộng sự hoặc người dẫn dắt.",
+            "Dọn sạch hộp thư hoặc màn hình làm việc để khởi đầu tinh gọn.",
+            "Tin vào giá trị của bản thân trước một quyết định mới mẻ.",
+            "Dành 15 phút phác thảo kế hoạch cho quý đầu tiên của năm mới."
+          ]
+        },
+        {
+          topic: "Tài Lộc",
+          names: ["Tài Lộc", "Phú Quý", "Hưng Thịnh", "Hoàng Kim", "Vượng Phát", "Phát Tài", "Đắc Lộc", "Sung Túc"],
+          openers: [
+            "Chúc bạn năm 2027 tài vận rực rỡ, lộc lá đầy nhà,",
+            "Xuân mới chúc bạn tiền vào như nước, chi tiêu thong dong,",
+            "Mong năm Đinh Mùi mở ra thật nhiều cơ hội sinh lời bền vững,",
+            "Chúc bạn buôn may bán đắt, thu nhập tăng trưởng vượt bậc,",
+            "Năm mới chúc ví lúc nào cũng rủng rỉnh, tài chính vững vàng,"
+          ],
+          closers: [
+            "của cải tích lũy ngày một dày và cuộc sống thêm phần sung túc.",
+            "phúc lộc song toàn, làm ăn thuận lợi từ đầu xuân đến cuối năm.",
+            "lộc đến bất ngờ từ những điều tử tế và sự chăm chỉ của bạn.",
+            "đầu tư sáng suốt, nắm bắt đúng thời cơ vàng và gặt hái ngọt lành.",
+            "đủ đầy vật chất để tự do thực hiện những dự định ấp ủ bấy lâu."
+          ],
+          tips: [
+            "Giữ một tờ tiền mới trong ví như biểu tượng giữ lộc cả năm.",
+            "Bắt đầu một quỹ tiết kiệm nhỏ ngay từ khoản lộc đầu xuân.",
+            "Lì xì một phong bao nhỏ cho trẻ nhỏ hoặc người lớn tuổi lấy may.",
+            "Mở cửa đón ánh nắng sớm để không gian luôn sáng sủa, vượng khí.",
+            "Lập ngân sách chi tiêu thông minh cho tháng Giêng thật nhẹ nhàng."
+          ]
+        },
+        {
+          topic: "Tình Duyên",
+          names: ["Hồng Vận", "Đào Hoa", "Tương Phùng", "Hòa Hợp", "Như Ý", "Duyên Lành", "Ấm Áp", "Đồng Điệu"],
+          openers: [
+            "Chúc bạn năm 2027 trái tim luôn ấm áp và rộn ràng yêu thương,",
+            "Xuân mới mong duyên lành ghé thăm, nắng đẹp chiếu rọi,",
+            "Chúc người có đôi thêm bền chặt, người lẻ bóng sớm gặp chân ái,",
+            "Mong năm Đinh Mùi mang đến cho bạn những cuộc gặp gỡ thật duyên,",
+            "Chúc chuyện tình cảm của bạn suốt năm 2027 luôn ngọt ngào,"
+          ],
+          closers: [
+            "luôn có người kề vai sẻ chia và trân trọng bạn từ những điều nhỏ nhất.",
+            "ít hiểu lầm, nhiều bao dung và giữ trọn sự rung động thuở ban đầu.",
+            "tìm thấy ánh mắt đồng điệu cùng bạn viết nên thật nhiều kỷ niệm đẹp.",
+            "yêu thương đúng người, đúng lúc và luôn thấy bình yên khi bên nhau.",
+            "mỗi mùa đi qua đều thêm gắn bó, dịu dàng và ngập tràn tiếng cười."
+          ],
+          tips: [
+            "Chủ động nhắn tin chúc Tết một người bạn đã lâu chưa trò chuyện.",
+            "Nói một lời khen hoặc lời cảm ơn chân thành tới người bạn quý mến.",
+            "Mở lòng tham gia một buổi du xuân hoặc gặp gỡ bạn bè đầu năm.",
+            "Gửi một tấm thiệp nhỏ hay lời chúc ấm áp cho người đặc biệt.",
+            "Yêu thương chính mình nhiều hơn để thu hút những nhân duyên tốt đẹp."
+          ]
+        },
+        {
+          topic: "Hạnh Phúc",
+          names: ["Viên Mãn", "Hỷ Lạc", "Sum Vầy", "Rạng Rỡ", "Vạn Sự Như Ý", "Trọn Vẹn", "Ngọt Lành", "Phúc Mãn"],
+          openers: [
+            "Chúc bạn năm 2027 tin vui nối tiếp tin vui gõ cửa mỗi ngày,",
+            "Xuân mới chúc bạn sống rực rỡ theo cách khiến bản thân hạnh phúc nhất,",
+            "Mong năm Đinh Mùi gom góp đủ đầy niềm vui và tiếng cười cho bạn,",
+            "Chúc mái ấm của bạn luôn đỏ lửa yêu thương và rộn rã sum vầy,",
+            "Năm 2027 chúc mọi ước nguyện lành của bạn đều hóa thành hiện thực,"
+          ],
+          closers: [
+            "mỗi ngày trôi qua đều có thật nhiều lý do để mỉm cười rạng rỡ.",
+            "những điều tốt đẹp cũ ở lại, niềm vui mới ùa về tròn đầy viên mãn.",
+            "đủ thời gian bên người thương và đủ bình yên để tận hưởng cuộc sống.",
+            "phúc đầy nhà, lộc đầy tay, tình đầy tim suốt bốn mùa xuân hạ thu đông.",
+            "hạnh phúc lan tỏa từ những điều giản dị nhất quanh bạn mỗi ngày."
+          ],
+          tips: [
+            "Chụp một bức ảnh thật tươi cùng gia đình hoặc bạn bè hôm nay.",
+            "Tự thưởng cho mình một món ăn hay thức uống yêu thích dịp xuân.",
+            "Viết xuống 3 niềm vui nhỏ bạn muốn trải nghiệm trong năm 2027.",
+            "Chia sẻ quẻ may mắn này cho một người bạn để nhân đôi tiếng cười.",
+            "Nhắm mắt lại 5 giây và gửi một điều ước thật đẹp cho năm mới 2027."
+          ]
+        }
+      ];
+
+      (function buildFull200Fortunes() {
+        const LUCKY_NUMS = [
+          "02","05","06","07","08","09","10","12","14","16","18","19","21","22",
+          "24","26","27","28","29","33","36","38","39","52","56","58","66","68",
+          "77","78","79","83","86","88","89","96","98","99"
+        ];
+        let nextId = FORTUNES.length + 1;
+        for (let p = 0; p < EXTRA_POOLS.length && nextId <= 200; p++) {
+          const pool = EXTRA_POOLS[p];
+          let count = 0;
+          for (let i = 0; i < pool.openers.length && nextId <= 200 && count < 25; i++) {
+            for (let j = 0; j < pool.closers.length && nextId <= 200 && count < 25; j++) {
+              FORTUNES.push({
+                id: nextId,
+                topic: pool.topic,
+                name: pool.names[(i + j) % pool.names.length],
+                wish: `${pool.openers[i]} ${pool.closers[j]}`,
+                tip: pool.tips[(i * 2 + j) % pool.tips.length],
+                number: LUCKY_NUMS[(nextId * 7 + p * 3) % LUCKY_NUMS.length]
+              });
+              nextId++;
+              count++;
+            }
+          }
+        }
+      })();
+
+      /* =========================================================
+       * 2. XÁO TRỘN 200 QUẺ KHÔNG LẶP LẠI NGAY & GIỚI HẠN 1 LẦN MỞ
+       * ========================================================= */
+      // Mỗi thiết bị/tài khoản chỉ gieo quẻ 1 lần duy nhất
+      const MAX_OPENS = 1;
+      const STORAGE_KEY = "tdu_tet2027_fortune_once_v3";
+
+      let deck = [];
       let currentFortune = null;
-      let claimedAt = null;
+      let opensUsed = 0;
 
       function readCookie(name) {
         try {
@@ -1245,60 +1588,61 @@
         try {
           const expires = new Date(Date.now() + days * 864e5).toUTCString();
           document.cookie = `${name}=${encodeURIComponent(value)}; expires=${expires}; path=/; SameSite=Lax`;
-        } catch (_) {
-          // Bỏ qua nếu trình duyệt chặn cookie
-        }
+        } catch (_) {}
       }
 
-      function loadSavedClaim() {
+      function loadState() {
         let raw = null;
-        try {
-          raw = localStorage.getItem(STORAGE_KEY);
-        } catch (_) {}
+        try { raw = localStorage.getItem(STORAGE_KEY); } catch (_) {}
         if (!raw) raw = readCookie(STORAGE_KEY);
-        if (!raw) return null;
-
+        if (!raw) return;
         try {
           const parsed = JSON.parse(raw);
-          const found = FORTUNES.find((f) => f.id === Number(parsed.id));
-          if (!found) return null;
-          return { fortune: found, time: parsed.time || null };
-        } catch (_) {
-          return null;
-        }
-      }
-
-      function saveClaim(fortune) {
-        const payload = JSON.stringify({
-          id: fortune.id,
-          time: new Date().toISOString()
-        });
-        try {
-          localStorage.setItem(STORAGE_KEY, payload);
+          opensUsed = Math.max(0, Math.min(MAX_OPENS, Number(parsed.opensUsed) || 0));
+          if (parsed.lastId) {
+            currentFortune = FORTUNES.find((f) => f.id === Number(parsed.lastId)) || null;
+          }
+          if (Array.isArray(parsed.deckIds) && parsed.deckIds.length > 0) {
+            deck = parsed.deckIds
+              .map((id) => FORTUNES.find((f) => f.id === Number(id)))
+              .filter(Boolean);
+          }
         } catch (_) {}
+      }
+
+      function saveState() {
+        const payload = JSON.stringify({
+          opensUsed,
+          lastId: currentFortune ? currentFortune.id : null,
+          deckIds: deck.slice(0, 60).map((f) => f.id)
+        });
+        try { localStorage.setItem(STORAGE_KEY, payload); } catch (_) {}
         writeCookie(STORAGE_KEY, payload, 180);
-        claimedAt = new Date().toISOString();
       }
 
-      function drawRandomFortuneOnce() {
-        const idx = Math.floor(Math.random() * FORTUNES.length);
-        return FORTUNES[idx];
-      }
-
-      function formatClaimTime(iso) {
-        if (!iso) return "";
-        try {
-          const d = new Date(iso);
-          return d.toLocaleString("vi-VN", {
-            hour: "2-digit",
-            minute: "2-digit",
-            day: "2-digit",
-            month: "2-digit",
-            year: "numeric"
-          });
-        } catch (_) {
-          return "";
+      function shuffle(array) {
+        const arr = array.slice();
+        for (let i = arr.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [arr[i], arr[j]] = [arr[j], arr[i]];
         }
+        return arr;
+      }
+
+      function drawNextFortune() {
+        if (deck.length === 0) {
+          deck = shuffle(FORTUNES);
+          // Đảm bảo không lặp lại ngay lời chúc vừa hiển thị
+          if (currentFortune && deck[0].id === currentFortune.id && deck.length > 1) {
+            const swapIdx = 1 + Math.floor(Math.random() * (deck.length - 1));
+            [deck[0], deck[swapIdx]] = [deck[swapIdx], deck[0]];
+          }
+        }
+        const next = deck.shift();
+        currentFortune = next;
+        opensUsed = Math.min(MAX_OPENS, opensUsed + 1);
+        saveState();
+        return next;
       }
 
       /* =========================================================
@@ -1495,7 +1839,7 @@
       const stageResult = document.getElementById("stage-result");
       const envelopeTrigger = document.getElementById("envelope-trigger");
       const btnOpen = document.getElementById("btn-open");
-      const btnShare = document.getElementById("btn-share");
+      const btnAgain = document.getElementById("btn-again");
       const btnCopy = document.getElementById("btn-copy");
       const btnSave = document.getElementById("btn-save");
       const soundToggle = document.getElementById("sound-toggle");
@@ -1529,7 +1873,7 @@
 
       function buildShareText(fortune) {
         return [
-          "🧧 THẮP SÁNG HÀNH TRÌNH MỚI 2027 — TRƯỜNG ĐẠI HỌC THÀNH ĐÔNG",
+          "🧧 TDU - THẮP SÁNG HÀNH TRÌNH MỚI 2027 — TRƯỜNG ĐẠI HỌC THÀNH ĐÔNG",
           `✦ Quẻ: ${fortune.name.toUpperCase()} (${fortune.topic})`,
           `“${fortune.wish}”`,
           `✨ Gợi ý đầu năm: ${fortune.tip}`,
@@ -1537,19 +1881,30 @@
         ].join("\n");
       }
 
+      function updateActionButton() {
+        const remaining = Math.max(0, MAX_OPENS - opensUsed);
+        if (remaining > 0) {
+          btnAgain.innerHTML = `<span>🧧 Nhận Lời Chúc Khác (còn ${remaining} lượt)</span>`;
+        } else {
+          btnAgain.innerHTML = `<span>📲 Chia Sẻ Quẻ Đầu Xuân</span>`;
+        }
+      }
+
       function renderFortune(fortune) {
         currentFortune = fortune;
         elTopic.textContent = fortune.topic;
-        elIndex.textContent = `Quẻ số ${String(fortune.id).padStart(2, "0")}`;
+        elIndex.textContent = `Quẻ số ${String(fortune.id).padStart(3, "0")}`;
         elName.textContent = fortune.name;
         elWish.textContent = `“${fortune.wish}”`;
         elTip.textContent = fortune.tip;
         elNumber.textContent = fortune.number;
 
-        const timeLabel = formatClaimTime(claimedAt);
-        elProgress.textContent = timeLabel
-          ? `Quẻ độc bản đầu xuân 2027 • Đã nhận lúc ${timeLabel}`
-          : "Quẻ độc bản đầu xuân 2027 • Mỗi người chỉ gieo 1 lần";
+        const remaining = Math.max(0, MAX_OPENS - opensUsed);
+        elProgress.textContent = remaining > 0
+          ? `Còn ${remaining} lượt mở phong bao đầu xuân 2027`
+          : "Quẻ may mắn đầu xuân 2027 dành riêng cho bạn";
+
+        updateActionButton();
 
         stageResult.style.animation = "none";
         void stageResult.offsetWidth;
@@ -1559,20 +1914,16 @@
       function openFirstFortune() {
         if (isAnimating) return;
 
-        // Kiểm tra lại phòng trường hợp đã mở ở tab khác
-        const existing = loadSavedClaim();
-        if (existing) {
-          claimedAt = existing.time;
+        if (opensUsed >= MAX_OPENS && currentFortune) {
           stageIntro.classList.add("hidden");
           stageResult.classList.remove("hidden");
-          renderFortune(existing.fortune, true);
-          showToast("Bạn đã nhận quẻ đầu xuân 2027 rồi!");
+          renderFortune(currentFortune);
+          showToast(`Bạn đã dùng hết ${MAX_OPENS} lượt mở phong bao!`);
           return;
         }
 
         isAnimating = true;
         playChime();
-        // Rung nhẹ phản hồi trên điện thoại hỗ trợ
         if (navigator.vibrate) {
           try { navigator.vibrate([25, 35, 55]); } catch (_) {}
         }
@@ -1584,15 +1935,33 @@
           spawnFireworkBurst(W * 0.25, H * 0.28, 16);
           spawnFireworkBurst(W * 0.75, H * 0.26, 16);
 
-          const fortune = drawRandomFortuneOnce();
-          saveClaim(fortune);
-
+          const fortune = drawNextFortune();
           stageIntro.classList.add("hidden");
           stageResult.classList.remove("hidden");
-          renderFortune(fortune, false);
+          renderFortune(fortune);
           envelopeTrigger.classList.remove("shaking");
           isAnimating = false;
         }, 520);
+      }
+
+      function drawAnotherFortune() {
+        if (isAnimating) return;
+
+        if (opensUsed >= MAX_OPENS) {
+          shareCurrentFortune();
+          return;
+        }
+
+        isAnimating = true;
+        playChime();
+        if (navigator.vibrate) {
+          try { navigator.vibrate(25); } catch (_) {}
+        }
+        spawnFireworkBurst(W * 0.5, H * 0.34, 22);
+
+        const fortune = drawNextFortune();
+        renderFortune(fortune);
+        setTimeout(() => { isAnimating = false; }, 320);
       }
 
       // Sao chép lời chúc (tương thích tốt với trình duyệt trong Zalo/Messenger/iOS)
@@ -1818,68 +2187,93 @@
           c.fillText(line2, cw / 2, 182);
         }
 
-        // Tiêu đề chính chương trình
-        const titleGrad = c.createLinearGradient(0, 205, 0, 285);
-        titleGrad.addColorStop(0, "#fff4c9");
-        titleGrad.addColorStop(0.5, "#f3ce74");
-        titleGrad.addColorStop(1, "#cf962e");
+        // Cụm tiêu đề TDU + Thắp Sáng Hành Trình Mới 2027 trên thiệp
+        const titleGrad = c.createLinearGradient(0, 220, 0, 390);
+        titleGrad.addColorStop(0, "#fffce8");
+        titleGrad.addColorStop(0.5, "#ffe37d");
+        titleGrad.addColorStop(1, "#eda528");
+
+        c.save();
+        c.textAlign = "center";
+        c.shadowColor = "rgba(58, 4, 7, 0.78)";
+        c.shadowOffsetX = 0;
+        c.shadowOffsetY = 4;
+        c.shadowBlur = 10;
         c.fillStyle = titleGrad;
-        c.font = '800 48px "Playfair Display", Georgia, serif';
-        c.fillText("THẮP SÁNG HÀNH TRÌNH MỚI 2027", cw / 2, 260);
+
+        c.font = 'italic 800 92px "Playfair Display", Georgia, serif';
+        c.fillText("TDU", cw / 2, 296);
+
+        // Vẽ "Thắp Sáng Hành Trình Mới" (Pattaya) + "2027" (Kaushan Script nét cọ) trên 1 dòng
+        c.font = '400 48px "Pattaya", Georgia, cursive';
+        const part1 = "Thắp Sáng Hành Trình Mới ";
+        const w1 = c.measureText(part1).width;
+        c.font = '400 54px "Kaushan Script", Georgia, cursive';
+        const part2 = "2027";
+        const w2 = c.measureText(part2).width;
+        const startLineX = (cw - (w1 + w2)) / 2;
+
+        c.textAlign = "left";
+        c.font = '400 48px "Pattaya", Georgia, cursive';
+        c.fillText(part1, startLineX, 376);
+        c.font = '400 54px "Kaushan Script", Georgia, cursive';
+        c.fillText(part2, startLineX + w1, 378);
+        c.textAlign = "center";
+        c.restore();
 
         // Dòng phụ
         c.fillStyle = "#f2d8a8";
-        c.font = '500 30px "Be Vietnam Pro", sans-serif';
-        c.fillText("QUẺ MAY MẮN ĐẦU XUÂN", cw / 2, 315);
+        c.font = '600 26px "Be Vietnam Pro", sans-serif';
+        c.fillText("QUẺ MAY MẮN ĐẦU XUÂN", cw / 2, 460);
 
         // Đường ngăn cách
         c.strokeStyle = "rgba(243, 206, 116, 0.5)";
         c.lineWidth = 2;
         c.beginPath();
-        c.moveTo(cw / 2 - 170, 355);
-        c.lineTo(cw / 2 + 170, 355);
+        c.moveTo(cw / 2 - 170, 488);
+        c.lineTo(cw / 2 + 170, 488);
         c.stroke();
 
         // Chủ đề & Số quẻ
         c.fillStyle = "rgba(243, 206, 116, 0.14)";
-        drawRoundedRect(c, cw / 2 - 210, 405, 420, 58, 29);
+        drawRoundedRect(c, cw / 2 - 220, 518, 440, 54, 27);
         c.fill();
         c.strokeStyle = "rgba(243, 206, 116, 0.45)";
         c.lineWidth = 1.5;
         c.stroke();
         c.fillStyle = "#fff1c1";
-        c.font = '600 26px "Be Vietnam Pro", sans-serif';
+        c.font = '600 25px "Be Vietnam Pro", sans-serif';
         c.fillText(
-          `${fortune.topic.toUpperCase()}  •  QUẺ SỐ ${String(fortune.id).padStart(2, "0")}`,
+          `${fortune.topic.toUpperCase()}  •  QUẺ SỐ ${String(fortune.id).padStart(3, "0")}`,
           cw / 2,
-          444
+          554
         );
 
         // Tên quẻ nổi bật
         c.fillStyle = titleGrad;
-        c.font = '800 82px "Playfair Display", Georgia, serif';
-        c.fillText(fortune.name.toUpperCase(), cw / 2, 565);
+        c.font = '800 76px "Playfair Display", Georgia, serif';
+        c.fillText(fortune.name.toUpperCase(), cw / 2, 652);
 
         // Khung câu chúc
         c.fillStyle = "rgba(42, 3, 6, 0.56)";
-        drawRoundedRect(c, 120, 625, cw - 240, 380, 26);
+        drawRoundedRect(c, 120, 694, cw - 240, 330, 26);
         c.fill();
         c.strokeStyle = "rgba(243, 206, 116, 0.28)";
         c.lineWidth = 2;
         c.stroke();
 
         c.fillStyle = "#fff8ea";
-        c.font = '600 40px "Playfair Display", Georgia, serif';
+        c.font = '600 38px "Playfair Display", Georgia, serif';
         const wishLines = wrapText(c, `“${fortune.wish}”`, cw - 330);
-        const lineH = 60;
-        const startY = 625 + (380 - wishLines.length * lineH) / 2 + 44;
+        const lineH = 56;
+        const startY = 694 + (330 - wishLines.length * lineH) / 2 + 42;
         wishLines.forEach((line, idx) => {
           c.fillText(line, cw / 2, startY + idx * lineH);
         });
 
         // Hộp Gợi ý & Con số may mắn
         c.fillStyle = "rgba(243, 206, 116, 0.1)";
-        drawRoundedRect(c, 120, 1055, cw - 240, 265, 24);
+        drawRoundedRect(c, 120, 1068, cw - 240, 255, 24);
         c.fill();
         c.strokeStyle = "rgba(243, 206, 116, 0.34)";
         c.lineWidth = 2;
@@ -1887,18 +2281,18 @@
 
         c.fillStyle = "#f3ce74";
         c.font = '700 26px "Be Vietnam Pro", sans-serif';
-        c.fillText("✦ GỢI Ý HÀNH ĐỘNG ĐẦU NĂM", cw / 2, 1110);
+        c.fillText("✦ GỢI Ý HÀNH ĐỘNG ĐẦU NĂM", cw / 2, 1122);
 
         c.fillStyle = "#fff5e1";
-        c.font = '500 31px "Be Vietnam Pro", sans-serif';
+        c.font = '500 30px "Be Vietnam Pro", sans-serif';
         const tipLines = wrapText(c, fortune.tip, cw - 330);
         tipLines.slice(0, 2).forEach((line, idx) => {
-          c.fillText(line, cw / 2, 1162 + idx * 44);
+          c.fillText(line, cw / 2, 1172 + idx * 42);
         });
 
         c.fillStyle = "#f3ce74";
         c.font = '700 28px "Be Vietnam Pro", sans-serif';
-        c.fillText(`CON SỐ MAY MẮN:  ${fortune.number}`, cw / 2, 1280);
+        c.fillText(`CON SỐ MAY MẮN:  ${fortune.number}`, cw / 2, 1286);
 
         // Dòng chân thiệp
         c.fillStyle = "rgba(242, 216, 168, 0.72)";
@@ -1940,7 +2334,7 @@
         }
       });
 
-      btnShare.addEventListener("click", shareCurrentFortune);
+      btnAgain.addEventListener("click", drawAnotherFortune);
       btnCopy.addEventListener("click", copyCurrentFortune);
       btnSave.addEventListener("click", openCardModal);
       btnDownloadImg.addEventListener("click", downloadCardImage);
@@ -1957,13 +2351,36 @@
         showToast(soundEnabled ? "Đã bật âm thanh" : "Đã tắt âm thanh");
       });
 
-      // Tự động kiểm tra khi mở trang: nếu đã quét/gieo quẻ trước đó thì hiển thị lại đúng quẻ đã nhận
-      const savedClaim = loadSavedClaim();
-      if (savedClaim) {
-        claimedAt = savedClaim.time;
+      // Tự động căn cỡ chữ "Thắp Sáng Hành Trình Mới 2027" vừa khít 100% bề rộng khung chính
+      const galaThemeEl = document.querySelector(".gala-theme");
+      const ornateFrameEl = document.querySelector(".ornate-frame");
+
+      function fitHeadlineToFrame() {
+        if (!galaThemeEl || !ornateFrameEl) return;
+        const targetWidth = ornateFrameEl.clientWidth - 36;
+        if (targetWidth <= 0) return;
+
+        // Đo ở cỡ chữ tham chiếu 32px rồi nhân đúng tỷ lệ để vừa khít khung
+        galaThemeEl.style.fontSize = "32px";
+        const measuredWidth = galaThemeEl.scrollWidth;
+        if (measuredWidth > 0) {
+          const exactSize = (32 * targetWidth) / measuredWidth;
+          galaThemeEl.style.fontSize = `${Math.max(14, Math.min(exactSize, 64)).toFixed(2)}px`;
+        }
+      }
+
+      window.addEventListener("resize", fitHeadlineToFrame, { passive: true });
+      fitHeadlineToFrame();
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(fitHeadlineToFrame);
+      }
+
+      // Khôi phục trạng thái lượt mở đã lưu
+      loadState();
+      if (opensUsed >= MAX_OPENS && currentFortune) {
         stageIntro.classList.add("hidden");
         stageResult.classList.remove("hidden");
-        renderFortune(savedClaim.fortune, true);
+        renderFortune(currentFortune);
       }
     })();
   </script>
