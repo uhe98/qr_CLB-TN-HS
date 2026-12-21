@@ -45,23 +45,31 @@
 
     html, body {
       min-height: 100%;
+      min-height: -webkit-fill-available;
       background-color: var(--bg-deep);
       color: var(--text-main);
       font-family: var(--font-sans);
-      overflow-x: hidden;
+      overflow-x: clip;
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
     }
 
     body {
+      min-height: 100svh;
       min-height: 100dvh;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: flex-start;
-      padding: max(16px, env(safe-area-inset-top)) max(14px, env(safe-area-inset-right)) max(20px, env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left));
+      padding: max(14px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(18px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
       background:
         radial-gradient(circle at 50% 15%, rgba(212, 158, 56, 0.16) 0%, transparent 48%),
         radial-gradient(circle at 50% 45%, #8a1017 0%, #58070c 52%, #320205 100%);
       position: relative;
+    }
+
+    button, [role="button"] {
+      touch-action: manipulation;
     }
 
     /* Họa tiết nền mờ kiểu gấm lụa cổ điển */
@@ -793,14 +801,16 @@
     }
 
     /* =========================================================
-     * RESPONSIVE BREAKPOINTS (Mobile nhỏ -> Tablet -> Desktop)
+     * RESPONSIVE BREAKPOINTS CHO MỌI DÒNG ĐIỆN THOẠI -> TABLET -> DESKTOP
+     * (Galaxy Z Fold 280px, iPhone SE 375px, Android 360-412px,
+     *  iPhone 14-16 Pro Max 393-430px, Zalo/FB in-app, Tablet, Desktop)
      * ========================================================= */
 
-    /* Điện thoại màn hình nhỏ (<= 375px) */
-    @media (max-width: 375px) {
+    /* Điện thoại phổ thông & nhỏ (<= 390px: iPhone SE/mini, Galaxy S/A, Xiaomi...) */
+    @media (max-width: 390px) {
       .ornate-frame { padding: 8px; border-radius: 18px; }
       .ornate-inner { padding: 20px 14px 18px; }
-      .envelope-wrap { width: 150px; height: 192px; margin-bottom: 14px; }
+      .envelope-wrap { width: 152px; height: 194px; margin-bottom: 14px; }
       .envelope-svg { width: 136px; height: 182px; }
       .wish-text { font-size: 1.03rem; line-height: 1.6; }
       .lucky-grid { grid-template-columns: 1fr; }
@@ -810,62 +820,115 @@
         padding: 10px 13px;
       }
       .lucky-num-box .lucky-label { margin-bottom: 0; }
-      .btn-primary { padding: 13px 16px; font-size: 0.93rem; }
-      .btn-secondary { padding: 11px 10px; font-size: 0.82rem; }
+      .btn-primary { min-height: 46px; padding: 12px 16px; font-size: 0.93rem; }
+      .btn-secondary { min-height: 44px; padding: 10px 10px; font-size: 0.82rem; }
     }
 
-    /* Điện thoại siêu nhỏ (<= 330px) */
-    @media (max-width: 330px) {
+    /* Điện thoại màn hình siêu hẹp (<= 350px: Galaxy Z Fold màn hình ngoài 280-344px) */
+    @media (max-width: 350px) {
+      body { padding-left: max(8px, env(safe-area-inset-left)); padding-right: max(8px, env(safe-area-inset-right)); }
+      .top-bar { gap: 6px; }
+      .school-brand { gap: 7px; }
+      .school-logo { width: 34px; height: 34px; }
+      .sound-btn { width: 32px; height: 32px; flex-shrink: 0; }
+      .ornate-inner { padding: 18px 11px 16px; }
+      .envelope-wrap { width: 132px; height: 168px; margin-bottom: 10px; }
+      .envelope-svg { width: 118px; height: 156px; }
       .secondary-actions,
       .modal-actions {
         grid-template-columns: 1fr;
       }
-      .school-logo { width: 36px; height: 36px; }
-      .school-ministry { font-size: 0.6rem; }
-      .school-name { font-size: 0.68rem; }
     }
 
-    /* Điện thoại xoay ngang hoặc màn hình chiều cao thấp */
+    /* Điện thoại màn hình ngắn hoặc mở trong Zalo / Messenger / Facebook in-app browser */
+    @media (max-height: 700px) and (orientation: portrait) {
+      body {
+        padding-top: max(10px, env(safe-area-inset-top));
+        padding-bottom: max(12px, env(safe-area-inset-bottom));
+      }
+      .app-shell { gap: 10px; }
+      .school-logo { width: 38px; height: 38px; }
+      .ornate-inner { padding: 18px 16px 16px; }
+      .envelope-wrap { width: 140px; height: 176px; margin: 2px auto 10px; }
+      .envelope-svg { width: 126px; height: 166px; }
+      .intro-note { font-size: 0.88rem; margin-bottom: 14px; }
+      .wish-box { padding: 12px 12px; margin-bottom: 12px; }
+      .lucky-grid { margin-bottom: 12px; }
+    }
+
+    /* Điện thoại màn hình lớn (412px - 480px: iPhone Plus/Pro Max, Galaxy Ultra) */
+    @media (min-width: 412px) and (max-width: 639px) {
+      .app-shell { max-width: 450px; }
+      .btn-primary { min-height: 48px; }
+      .btn-secondary { min-height: 44px; }
+    }
+
+    /* Điện thoại xoay ngang (Landscape) */
     @media (max-height: 660px) and (orientation: landscape) {
       .app-shell { max-width: 560px; gap: 10px; }
-      .ornate-inner { padding: 18px 22px; }
-      .envelope-wrap { width: 136px; height: 170px; margin: 2px auto 12px; }
-      .envelope-svg { width: 122px; height: 162px; }
-      .intro-note { max-width: 420px; margin-bottom: 14px; }
+      .ornate-inner { padding: 16px 22px; }
+      .envelope-wrap { width: 128px; height: 160px; margin: 2px auto 10px; }
+      .envelope-svg { width: 116px; height: 152px; }
+      .intro-note { max-width: 420px; margin-bottom: 12px; }
       .wish-box { padding: 12px 14px; margin-bottom: 12px; }
       .preview-img { max-height: 46dvh; }
     }
 
-    /* Máy tính bảng (Tablet: >= 640px) */
+    /* Máy tính bảng (Tablet: >= 640px, iPad Mini / Air) */
     @media (min-width: 640px) {
-      body { padding: 28px 24px; }
-      .app-shell { max-width: 540px; gap: 20px; }
-      .school-logo { width: 52px; height: 52px; }
-      .hero-subtitle { font-size: 1rem; }
-      .ornate-frame { padding: 12px; border-radius: 26px; }
-      .ornate-inner { padding: 34px 32px 28px; border-radius: 18px; }
-      .envelope-wrap { width: 196px; height: 244px; margin: 10px auto 22px; }
-      .envelope-svg { width: 174px; height: 230px; }
-      .intro-note { font-size: 1rem; max-width: 360px; }
-      .fortune-name { font-size: 2.35rem; }
-      .wish-box { padding: 22px 20px; margin: 6px 0 20px; }
-      .wish-text { font-size: 1.24rem; line-height: 1.72; }
-      .lucky-item { padding: 14px 16px; }
-      .lucky-value { font-size: 0.94rem; }
-      .lucky-num-box { min-width: 112px; }
-      .lucky-number { font-size: 1.55rem; }
-      .btn-primary { padding: 15px 24px; font-size: 1.02rem; }
-      .btn-secondary { padding: 13px 16px; font-size: 0.92rem; }
-      .modal-card { max-width: 430px; padding: 20px; }
-      .preview-img { max-height: 64dvh; }
+      body { padding: 24px 28px; }
+      .app-shell { max-width: min(90vw, 680px); gap: 22px; }
+      .school-logo { width: 58px; height: 58px; }
+      .sound-btn { width: 42px; height: 42px; }
+      .hero-subtitle { font-size: 1.08rem; }
+      .ornate-frame { padding: 13px; border-radius: 26px; }
+      .ornate-inner { padding: 38px 36px 32px; border-radius: 18px; }
+      .envelope-wrap { width: 220px; height: 274px; margin: 12px auto 24px; }
+      .envelope-svg { width: 196px; height: 258px; }
+      .intro-note { font-size: 1.08rem; max-width: 440px; }
+      .badge { font-size: 0.8rem; padding: 5px 14px; }
+      .fortune-name { font-size: 2.6rem; }
+      .wish-box { padding: 26px 24px; margin: 8px 0 22px; }
+      .wish-text { font-size: 1.38rem; line-height: 1.72; }
+      .lucky-grid { gap: 14px; margin-bottom: 22px; }
+      .lucky-item { padding: 16px 18px; }
+      .lucky-label { font-size: 0.76rem; }
+      .lucky-value { font-size: 1.04rem; }
+      .lucky-num-box { min-width: 130px; }
+      .lucky-number { font-size: 1.8rem; }
+      .btn-primary { padding: 17px 26px; font-size: 1.1rem; border-radius: 16px; }
+      .btn-secondary { padding: 14px 18px; font-size: 0.98rem; border-radius: 14px; }
+      .progress-hint { font-size: 0.86rem; margin-top: 14px; }
+      .modal-card { max-width: 480px; padding: 22px; }
+      .preview-img { max-height: 66dvh; }
     }
 
-    /* Máy tính / Màn hình lớn (Desktop: >= 1024px) */
-    @media (min-width: 1024px) {
-      .app-shell { max-width: 600px; }
-      .ornate-inner { padding: 38px 40px 32px; }
-      .wish-text { font-size: 1.3rem; }
-      .modal-card { max-width: 460px; }
+    /* Máy tính bảng lớn & Desktop (>= 900px: iPad Pro 11/13, Laptop, PC) */
+    @media (min-width: 900px) {
+      body { padding: 28px 32px; }
+      .app-shell { max-width: min(84vw, 780px); gap: 24px; }
+      .school-logo { width: 66px; height: 66px; }
+      .sound-btn { width: 46px; height: 46px; }
+      .hero-subtitle { font-size: 1.18rem; letter-spacing: 0.14em; }
+      .ornate-frame { padding: 15px; border-radius: 28px; }
+      .ornate-inner { padding: 44px 46px 38px; border-radius: 20px; }
+      .envelope-wrap { width: 246px; height: 304px; margin: 14px auto 26px; }
+      .envelope-svg { width: 218px; height: 286px; }
+      .intro-note { font-size: 1.18rem; max-width: 500px; }
+      .badge { font-size: 0.88rem; padding: 6px 16px; }
+      .fortune-name { font-size: 2.95rem; }
+      .wish-box { padding: 30px 28px; margin: 10px 0 24px; }
+      .wish-text { font-size: 1.56rem; line-height: 1.72; }
+      .lucky-item { padding: 18px 22px; }
+      .lucky-label { font-size: 0.82rem; }
+      .lucky-value { font-size: 1.14rem; }
+      .lucky-num-box { min-width: 150px; }
+      .lucky-number { font-size: 2.05rem; }
+      .btn-primary { padding: 19px 28px; font-size: 1.2rem; }
+      .btn-secondary { padding: 16px 20px; font-size: 1.06rem; }
+      .progress-hint { font-size: 0.94rem; }
+      .footer-note { font-size: 0.92rem; }
+      .modal-card { max-width: 520px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -2351,28 +2414,55 @@
         showToast(soundEnabled ? "Đã bật âm thanh" : "Đã tắt âm thanh");
       });
 
-      // Tự động căn cỡ chữ "Thắp Sáng Hành Trình Mới 2027" vừa khít 100% bề rộng khung chính
+      // Tự động căn chỉnh kích thước chữ 1 dòng trên MỌI màn hình điện thoại (280px -> 1920px)
       const galaThemeEl = document.querySelector(".gala-theme");
-      const ornateFrameEl = document.querySelector(".ornate-frame");
+      const ornateInnerEl = document.querySelector(".ornate-inner");
+      const footerNoteEl = document.querySelector(".footer-note");
+      const schoolTitlesEl = document.querySelector(".school-titles");
+      const schoolBrandEl = document.querySelector(".school-brand");
+      const schoolLogoEl = document.getElementById("school-logo");
 
-      function fitHeadlineToFrame() {
-        if (!galaThemeEl || !ornateFrameEl) return;
-        const targetWidth = ornateFrameEl.clientWidth - 36;
-        if (targetWidth <= 0) return;
-
-        // Đo ở cỡ chữ tham chiếu 32px rồi nhân đúng tỷ lệ để vừa khít khung
-        galaThemeEl.style.fontSize = "32px";
-        const measuredWidth = galaThemeEl.scrollWidth;
-        if (measuredWidth > 0) {
-          const exactSize = (32 * targetWidth) / measuredWidth;
-          galaThemeEl.style.fontSize = `${Math.max(14, Math.min(exactSize, 64)).toFixed(2)}px`;
+      function fitElementToWidth(el, maxWidth, minPx, maxPx, basePx = 32) {
+        if (!el || maxWidth <= 0) return;
+        el.style.fontSize = `${basePx}px`;
+        const measured = el.scrollWidth;
+        if (measured > 0) {
+          const exact = (basePx * maxWidth) / measured;
+          el.style.fontSize = `${Math.max(minPx, Math.min(exact, maxPx)).toFixed(2)}px`;
         }
       }
 
-      window.addEventListener("resize", fitHeadlineToFrame, { passive: true });
-      fitHeadlineToFrame();
+      function fitResponsiveTexts() {
+        if (galaThemeEl && ornateInnerEl) {
+          fitElementToWidth(galaThemeEl, ornateInnerEl.clientWidth - 16, 13, 72, 32);
+        }
+        if (footerNoteEl && ornateInnerEl) {
+          const maxFooterW = ornateInnerEl.clientWidth;
+          footerNoteEl.style.fontSize = "";
+          if (footerNoteEl.scrollWidth > maxFooterW) {
+            fitElementToWidth(footerNoteEl, maxFooterW - 4, 9, 17, 12);
+          }
+        }
+        if (schoolTitlesEl && schoolBrandEl && schoolLogoEl) {
+          const avail = schoolBrandEl.clientWidth - schoolLogoEl.offsetWidth - 12;
+          const schoolNameEl = schoolTitlesEl.querySelector(".school-name");
+          if (schoolNameEl && avail > 80) {
+            schoolNameEl.style.fontSize = "";
+            if (schoolNameEl.scrollWidth > avail) {
+              fitElementToWidth(schoolNameEl, avail, 9.5, 22, 14);
+            }
+          }
+        }
+      }
+
+      window.addEventListener("resize", fitResponsiveTexts, { passive: true });
+      window.addEventListener("orientationchange", () => setTimeout(fitResponsiveTexts, 180), { passive: true });
+      if (window.visualViewport) {
+        window.visualViewport.addEventListener("resize", fitResponsiveTexts, { passive: true });
+      }
+      fitResponsiveTexts();
       if (document.fonts && document.fonts.ready) {
-        document.fonts.ready.then(fitHeadlineToFrame);
+        document.fonts.ready.then(fitResponsiveTexts);
       }
 
       // Khôi phục trạng thái lượt mở đã lưu
