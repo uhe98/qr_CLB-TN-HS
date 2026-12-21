@@ -7,11 +7,11 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="description" content="Gieo Quẻ & Nhận Lời Chúc Năm Mới 2027 - Xuân Đinh Mùi. Mỗi người nhận 1 quẻ may mắn đầu xuân duy nhất." />
-  <meta property="og:title" content="Chúc Mừng Năm Mới 2027 — Quẻ May Mắn Đầu Xuân" />
+  <meta name="description" content="Thắp Sáng Hành Trình Mới 2027 — Trường Đại học Thành Đông. Gieo quẻ & nhận lời chúc may mắn đầu xuân." />
+  <meta property="og:title" content="Thắp Sáng Hành Trình Mới 2027 — Quẻ May Mắn Đầu Xuân" />
   <meta property="og:description" content="Chạm mở phong bao lì xì để nhận quẻ may mắn đầu xuân 2027 dành riêng cho bạn." />
   <meta property="og:type" content="website" />
-  <title>Chúc Mừng Năm Mới 2027 — Quẻ May Mắn Đầu Xuân</title>
+  <title>Thắp Sáng Hành Trình Mới 2027 — Quẻ May Mắn Đầu Xuân</title>
 
   <!-- Tối ưu tải font nhanh trên 4G/5G với fallback hệ thống đẹp sẵn -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -99,29 +99,67 @@
       gap: clamp(12px, 2.4vw, 18px);
     }
 
-    /* Thanh trên cùng: Huy hiệu năm + nút âm thanh */
+    /* Thanh trên cùng: Logo + tên Trường (2 dòng) + nút âm thanh */
     .top-bar {
       width: 100%;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 0 4px;
+      gap: 10px;
+      padding: 2px 2px 0;
     }
 
-    .year-pill {
-      display: inline-flex;
+    .school-brand {
+      display: flex;
       align-items: center;
-      gap: 6px;
-      padding: 5px 12px;
-      border-radius: 999px;
-      border: 1px solid rgba(243, 206, 116, 0.35);
-      background: rgba(58, 3, 6, 0.55);
-      color: var(--gold-2);
-      font-size: 0.72rem;
-      font-weight: 600;
-      letter-spacing: 0.14em;
+      gap: 10px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .school-logo {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      object-fit: cover;
+      background: #ffffff;
+      border: 1.5px solid rgba(243, 206, 116, 0.85);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+      flex-shrink: 0;
+    }
+
+    .school-titles {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      line-height: 1.3;
+      min-width: 0;
+    }
+
+    .school-ministry {
+      font-family: var(--font-serif);
+      font-size: clamp(0.68rem, 2.7vw, 0.82rem);
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: var(--gold-1);
       text-transform: uppercase;
-      backdrop-filter: blur(6px);
+      text-shadow: 0 1px 6px rgba(30, 0, 2, 0.7);
+      white-space: nowrap;
+    }
+
+    .school-name {
+      font-family: var(--font-serif);
+      font-size: clamp(0.76rem, 3.1vw, 0.94rem);
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      background: linear-gradient(180deg, var(--gold-1) 0%, var(--gold-2) 60%, var(--gold-3) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-transform: uppercase;
+      filter: drop-shadow(0 1px 5px rgba(20, 0, 2, 0.65));
+      white-space: nowrap;
     }
 
     .sound-btn {
@@ -152,10 +190,11 @@
 
     .hero-title {
       font-family: var(--font-serif);
-      font-size: clamp(1.52rem, 6.2vw, 1.92rem);
+      font-size: clamp(0.92rem, 4.15vw, 1.55rem);
       font-weight: 800;
-      line-height: 1.2;
-      letter-spacing: 0.04em;
+      line-height: 1.24;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
       background: linear-gradient(180deg, var(--gold-1) 0%, var(--gold-2) 48%, var(--gold-3) 100%);
       -webkit-background-clip: text;
       background-clip: text;
@@ -678,7 +717,9 @@
       .modal-actions {
         grid-template-columns: 1fr;
       }
-      .year-pill { font-size: 0.66rem; padding: 4px 10px; }
+      .school-logo { width: 36px; height: 36px; }
+      .school-ministry { font-size: 0.6rem; }
+      .school-name { font-size: 0.68rem; }
     }
 
     /* Điện thoại xoay ngang hoặc màn hình chiều cao thấp */
@@ -696,7 +737,10 @@
     @media (min-width: 640px) {
       body { padding: 28px 24px; }
       .app-shell { max-width: 540px; gap: 20px; }
-      .hero-title { font-size: 2.15rem; }
+      .school-logo { width: 52px; height: 52px; }
+      .school-ministry { font-size: 0.88rem; }
+      .school-name { font-size: 1.04rem; }
+      .hero-title { font-size: 1.7rem; }
       .hero-subtitle { font-size: 1rem; }
       .ornate-frame { padding: 12px; border-radius: 26px; }
       .ornate-inner { padding: 34px 32px 28px; border-radius: 18px; }
@@ -719,7 +763,7 @@
     /* Máy tính / Màn hình lớn (Desktop: >= 1024px) */
     @media (min-width: 1024px) {
       .app-shell { max-width: 600px; }
-      .hero-title { font-size: 2.35rem; }
+      .hero-title { font-size: 1.92rem; }
       .ornate-inner { padding: 38px 40px 32px; }
       .wish-text { font-size: 1.3rem; }
       .modal-card { max-width: 460px; }
@@ -739,7 +783,13 @@
   <main class="app-shell">
     <!-- Thanh trên -->
     <div class="top-bar">
-      <span class="year-pill">✦ Xuân Đinh Mùi 2027</span>
+      <div class="school-brand">
+        <img id="school-logo" class="school-logo" src="data:image/jpeg;base64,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" alt="Logo Trường Đại học Thành Đông" />
+        <div class="school-titles">
+          <span class="school-ministry">BỘ GIÁO DỤC VÀ ĐÀO TẠO</span>
+          <span class="school-name">TRƯỜNG ĐẠI HỌC THÀNH ĐÔNG</span>
+        </div>
+      </div>
       <button id="sound-toggle" class="sound-btn" type="button" aria-label="Bật hoặc tắt âm thanh" title="Bật/Tắt âm thanh">
         <svg id="icon-sound-on" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
@@ -756,7 +806,7 @@
 
     <!-- Tiêu đề -->
     <header class="hero-header">
-      <h1 class="hero-title">CHÚC MỪNG NĂM MỚI 2027</h1>
+      <h1 class="hero-title">THẮP SÁNG HÀNH TRÌNH MỚI 2027</h1>
       <div class="hero-divider" aria-hidden="true">
         <span></span>
         <div class="diamond"></div>
@@ -1479,7 +1529,7 @@
 
       function buildShareText(fortune) {
         return [
-          "🧧 CHÚC MỪNG NĂM MỚI 2027 — QUẺ MAY MẮN ĐẦU XUÂN",
+          "🧧 THẮP SÁNG HÀNH TRÌNH MỚI 2027 — TRƯỜNG ĐẠI HỌC THÀNH ĐÔNG",
           `✦ Quẻ: ${fortune.name.toUpperCase()} (${fortune.topic})`,
           `“${fortune.wish}”`,
           `✨ Gợi ý đầu năm: ${fortune.tip}`,
@@ -1721,20 +1771,61 @@
           c.restore();
         });
 
-        // Huy hiệu Xuân Đinh Mùi
-        c.textAlign = "center";
-        c.fillStyle = "#f3ce74";
-        c.font = '600 28px "Be Vietnam Pro", sans-serif';
-        c.fillText("✦  XUÂN ĐINH MÙI 2027  ✦", cw / 2, 165);
+        // Logo & tiêu đề Bộ GD&ĐT - Trường Đại học Thành Đông trên đầu thiệp
+        const schoolLogoEl = document.getElementById("school-logo");
+        const line1 = "BỘ GIÁO DỤC VÀ ĐÀO TẠO";
+        const line2 = "TRƯỜNG ĐẠI HỌC THÀNH ĐÔNG";
+        c.font = '800 32px "Playfair Display", Georgia, serif';
+        const textBlockW = c.measureText(line2).width;
+        const logoD = 84;
+        const gap = 22;
+        const totalW = logoD + gap + textBlockW;
+        const startX = (cw - totalW) / 2;
+        const textCenterX = startX + logoD + gap + textBlockW / 2;
 
-        // Tiêu đề chính
-        const titleGrad = c.createLinearGradient(0, 200, 0, 285);
+        if (schoolLogoEl && schoolLogoEl.complete && schoolLogoEl.naturalWidth > 0) {
+          c.save();
+          c.beginPath();
+          c.arc(startX + logoD / 2, 154, logoD / 2, 0, Math.PI * 2);
+          c.closePath();
+          c.clip();
+          c.fillStyle = "#ffffff";
+          c.fillRect(startX, 154 - logoD / 2, logoD, logoD);
+          c.drawImage(schoolLogoEl, startX, 154 - logoD / 2, logoD, logoD);
+          c.restore();
+
+          c.strokeStyle = "rgba(243, 206, 116, 0.9)";
+          c.lineWidth = 3;
+          c.beginPath();
+          c.arc(startX + logoD / 2, 154, logoD / 2, 0, Math.PI * 2);
+          c.stroke();
+
+          c.textAlign = "center";
+          c.fillStyle = "#fff1c1";
+          c.font = '700 26px "Playfair Display", Georgia, serif';
+          c.fillText(line1, textCenterX, 142);
+
+          c.fillStyle = "#f3ce74";
+          c.font = '800 32px "Playfair Display", Georgia, serif';
+          c.fillText(line2, textCenterX, 182);
+        } else {
+          c.textAlign = "center";
+          c.fillStyle = "#fff1c1";
+          c.font = '700 26px "Playfair Display", Georgia, serif';
+          c.fillText(line1, cw / 2, 142);
+          c.fillStyle = "#f3ce74";
+          c.font = '800 32px "Playfair Display", Georgia, serif';
+          c.fillText(line2, cw / 2, 182);
+        }
+
+        // Tiêu đề chính chương trình
+        const titleGrad = c.createLinearGradient(0, 205, 0, 285);
         titleGrad.addColorStop(0, "#fff4c9");
         titleGrad.addColorStop(0.5, "#f3ce74");
         titleGrad.addColorStop(1, "#cf962e");
         c.fillStyle = titleGrad;
-        c.font = '800 58px "Playfair Display", Georgia, serif';
-        c.fillText("CHÚC MỪNG NĂM MỚI 2027", cw / 2, 255);
+        c.font = '800 48px "Playfair Display", Georgia, serif';
+        c.fillText("THẮP SÁNG HÀNH TRÌNH MỚI 2027", cw / 2, 260);
 
         // Dòng phụ
         c.fillStyle = "#f2d8a8";
