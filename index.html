@@ -1,0 +1,1880 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#5a070c" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="description" content="Gieo Quẻ & Nhận Lời Chúc Năm Mới 2027 - Xuân Đinh Mùi. Mỗi người nhận 1 quẻ may mắn đầu xuân duy nhất." />
+  <meta property="og:title" content="Chúc Mừng Năm Mới 2027 — Quẻ May Mắn Đầu Xuân" />
+  <meta property="og:description" content="Chạm mở phong bao lì xì để nhận quẻ may mắn đầu xuân 2027 dành riêng cho bạn." />
+  <meta property="og:type" content="website" />
+  <title>Chúc Mừng Năm Mới 2027 — Quẻ May Mắn Đầu Xuân</title>
+
+  <!-- Tối ưu tải font nhanh trên 4G/5G với fallback hệ thống đẹp sẵn -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-deep: #3a0306;
+      --bg-mid: #6d0b11;
+      --bg-bright: #98151d;
+      --card-bg: rgba(74, 6, 11, 0.84);
+      --gold-1: #fff1c1;
+      --gold-2: #f3ce74;
+      --gold-3: #d49e38;
+      --gold-4: #9e6b1b;
+      --text-main: #fff7e6;
+      --text-soft: #f2d8a8;
+      --border-gold: rgba(243, 206, 116, 0.42);
+      --shadow-deep: 0 20px 50px rgba(20, 0, 2, 0.65);
+      --font-serif: "Playfair Display", Georgia, "Times New Roman", serif;
+      --font-sans: "Be Vietnam Pro", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      min-height: 100%;
+      background-color: var(--bg-deep);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      overflow-x: hidden;
+    }
+
+    body {
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding: max(16px, env(safe-area-inset-top)) max(14px, env(safe-area-inset-right)) max(20px, env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left));
+      background:
+        radial-gradient(circle at 50% 15%, rgba(212, 158, 56, 0.16) 0%, transparent 48%),
+        radial-gradient(circle at 50% 45%, #8a1017 0%, #58070c 52%, #320205 100%);
+      position: relative;
+    }
+
+    /* Họa tiết nền mờ kiểu gấm lụa cổ điển */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.06;
+      background-image: url("data:image/svg+xml,%3Csvg width='72' height='72' viewBox='0 0 72 72' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23f3ce74' stroke-width='1'%3E%3Ccircle cx='36' cy='36' r='28'/%3E%3Ccircle cx='36' cy='36' r='10'/%3E%3Cpath d='M36 0v72M0 36h72' stroke-opacity='0.35'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: 72px 72px;
+      z-index: 0;
+    }
+
+    /* Canvas hiệu ứng hoa đào/mai & pháo hoa */
+    #fx-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Khung ứng dụng Mobile-first Responsive */
+    .app-shell {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 440px;
+      margin: auto 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: clamp(12px, 2.4vw, 18px);
+    }
+
+    /* Thanh trên cùng: Huy hiệu năm + nút âm thanh */
+    .top-bar {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 4px;
+    }
+
+    .year-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(243, 206, 116, 0.35);
+      background: rgba(58, 3, 6, 0.55);
+      color: var(--gold-2);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      backdrop-filter: blur(6px);
+    }
+
+    .sound-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid rgba(243, 206, 116, 0.35);
+      background: rgba(58, 3, 6, 0.55);
+      color: var(--gold-2);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .sound-btn:hover, .sound-btn:active {
+      background: rgba(212, 158, 56, 0.18);
+      border-color: var(--gold-2);
+      transform: scale(0.96);
+    }
+
+    /* Tiêu đề chính */
+    .hero-header {
+      text-align: center;
+      padding: 2px 6px;
+    }
+
+    .hero-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.52rem, 6.2vw, 1.92rem);
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: 0.04em;
+      background: linear-gradient(180deg, var(--gold-1) 0%, var(--gold-2) 48%, var(--gold-3) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 2px 10px rgba(243, 206, 116, 0.22));
+    }
+
+    .hero-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin: 8px 0 6px;
+    }
+
+    .hero-divider span {
+      height: 1px;
+      width: 46px;
+      background: linear-gradient(90deg, transparent, var(--gold-2), transparent);
+    }
+
+    .hero-divider .diamond {
+      width: 7px;
+      height: 7px;
+      background: var(--gold-2);
+      transform: rotate(45deg);
+      box-shadow: 0 0 8px rgba(243, 206, 116, 0.7);
+    }
+
+    .hero-subtitle {
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--text-soft);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    /* Thẻ khung cổ điển viền vàng kim */
+    .ornate-frame {
+      position: relative;
+      width: 100%;
+      border-radius: 22px;
+      padding: 10px;
+      background: linear-gradient(160deg, rgba(243, 206, 116, 0.28), rgba(158, 107, 27, 0.14) 45%, rgba(243, 206, 116, 0.26));
+      box-shadow: var(--shadow-deep);
+    }
+
+    .ornate-inner {
+      position: relative;
+      border-radius: 15px;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(180, 32, 38, 0.42), transparent 62%),
+        linear-gradient(180deg, rgba(84, 8, 13, 0.96) 0%, rgba(56, 4, 8, 0.98) 100%);
+      border: 1px solid rgba(243, 206, 116, 0.45);
+      padding: 26px 20px 22px;
+      overflow: hidden;
+    }
+
+    /* Viền mảnh cổ điển bên trong */
+    .ornate-inner::before {
+      content: "";
+      position: absolute;
+      inset: 7px;
+      border: 1px solid rgba(243, 206, 116, 0.2);
+      border-radius: 10px;
+      pointer-events: none;
+    }
+
+    /* 4 họa tiết góc cổ điển */
+    .corner {
+      position: absolute;
+      width: 24px;
+      height: 24px;
+      pointer-events: none;
+      opacity: 0.78;
+    }
+    .corner-tl { top: 11px; left: 11px; }
+    .corner-tr { top: 11px; right: 11px; transform: scaleX(-1); }
+    .corner-bl { bottom: 11px; left: 11px; transform: scaleY(-1); }
+    .corner-br { bottom: 11px; right: 11px; transform: scale(-1); }
+
+    /* Màn hình 1: Phong bao lì xì chờ mở */
+    .stage {
+      position: relative;
+      z-index: 1;
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .envelope-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 6px 4px 4px;
+    }
+
+    .envelope-wrap {
+      position: relative;
+      width: 176px;
+      height: 224px;
+      margin: 6px auto 18px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: gentleWiggle 2.8s ease-in-out infinite;
+      transform-origin: center 75%;
+    }
+
+    .envelope-wrap.shaking {
+      animation: fastShake 0.55s cubic-bezier(.36,.07,.19,.97) both;
+    }
+
+    .envelope-glow {
+      position: absolute;
+      width: 185px;
+      height: 185px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(243, 206, 116, 0.32) 0%, transparent 70%);
+      filter: blur(8px);
+      animation: pulseGlow 2.6s ease-in-out infinite;
+    }
+
+    .envelope-svg {
+      position: relative;
+      width: 156px;
+      height: 208px;
+      filter: drop-shadow(0 14px 24px rgba(15, 0, 0, 0.55));
+      transition: transform 0.25s ease;
+    }
+
+    .envelope-wrap:hover .envelope-svg {
+      transform: scale(1.03);
+    }
+
+    .intro-note {
+      font-size: 0.94rem;
+      line-height: 1.55;
+      color: var(--text-soft);
+      max-width: 290px;
+      margin-bottom: 20px;
+    }
+
+    /* Nút chính vàng kim */
+    .btn-primary {
+      width: 100%;
+      border: none;
+      border-radius: 14px;
+      padding: 14px 20px;
+      font-family: var(--font-sans);
+      font-size: 0.98rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: #460509;
+      background: linear-gradient(135deg, #fff0ba 0%, #f1c663 45%, #d69d33 100%);
+      box-shadow:
+        0 8px 22px rgba(212, 158, 56, 0.34),
+        inset 0 1px 0 rgba(255, 255, 255, 0.7);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.18s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-primary::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -75%;
+      width: 50%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+      transform: skewX(-22deg);
+      animation: sheen 3.2s ease-in-out infinite;
+    }
+
+    .btn-primary:hover {
+      box-shadow: 0 10px 26px rgba(243, 206, 116, 0.44);
+    }
+
+    .btn-primary:active {
+      transform: scale(0.975);
+    }
+
+    /* Màn hình 2: Kết quả Quẻ */
+    .result-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      animation: revealCard 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .fortune-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .badge {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 4px 11px;
+      border-radius: 999px;
+      border: 1px solid rgba(243, 206, 116, 0.42);
+      background: rgba(243, 206, 116, 0.12);
+      color: var(--gold-1);
+    }
+
+    .badge-num {
+      color: var(--text-soft);
+      background: rgba(50, 3, 6, 0.55);
+    }
+
+    /* Khung tên quẻ kiểu thẻ tre/ấn triện */
+    .fortune-seal {
+      display: inline-block;
+      padding: 6px 22px;
+      margin-bottom: 14px;
+      border-top: 1px solid rgba(243, 206, 116, 0.5);
+      border-bottom: 1px solid rgba(243, 206, 116, 0.5);
+      background: linear-gradient(90deg, transparent, rgba(243, 206, 116, 0.14), transparent);
+    }
+
+    .fortune-name {
+      font-family: var(--font-serif);
+      font-size: clamp(1.75rem, 7vw, 2.15rem);
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: linear-gradient(180deg, #fff6d4 0%, #f4cd70 55%, #cf952c 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      line-height: 1.2;
+    }
+
+    .wish-box {
+      position: relative;
+      padding: 16px 14px;
+      margin: 4px 0 16px;
+      width: 100%;
+      border-radius: 14px;
+      background: rgba(44, 3, 6, 0.5);
+      border: 1px solid rgba(243, 206, 116, 0.2);
+    }
+
+    .wish-text {
+      font-family: var(--font-serif);
+      font-size: 1.12rem;
+      line-height: 1.65;
+      color: var(--text-main);
+      font-weight: 600;
+    }
+
+    /* Gợi ý hành động & con số may mắn */
+    .lucky-grid {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 10px;
+      margin-bottom: 18px;
+      text-align: left;
+    }
+
+    .lucky-item {
+      padding: 12px 13px;
+      border-radius: 12px;
+      background: rgba(243, 206, 116, 0.08);
+      border: 1px solid rgba(243, 206, 116, 0.24);
+    }
+
+    .lucky-label {
+      display: block;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold-2);
+      margin-bottom: 4px;
+    }
+
+    .lucky-value {
+      font-size: 0.86rem;
+      line-height: 1.45;
+      color: var(--text-main);
+    }
+
+    .lucky-num-box {
+      min-width: 92px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .lucky-number {
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--gold-1);
+      letter-spacing: 0.05em;
+    }
+
+    /* Nhóm nút hành động */
+    .actions {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .secondary-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .btn-secondary {
+      border: 1px solid rgba(243, 206, 116, 0.42);
+      background: rgba(65, 6, 11, 0.72);
+      color: var(--gold-1);
+      border-radius: 12px;
+      padding: 11px 12px;
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background 0.2s ease, border-color 0.2s ease, transform 0.16s ease;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(243, 206, 116, 0.15);
+      border-color: var(--gold-2);
+    }
+
+    .btn-secondary:active {
+      transform: scale(0.97);
+    }
+
+    .progress-hint {
+      margin-top: 12px;
+      font-size: 0.74rem;
+      color: rgba(242, 216, 168, 0.74);
+      letter-spacing: 0.02em;
+      line-height: 1.45;
+    }
+
+    /* Footer */
+    .footer-note {
+      text-align: center;
+      font-size: 0.75rem;
+      color: rgba(242, 216, 168, 0.62);
+      letter-spacing: 0.04em;
+    }
+
+    /* Toast thông báo */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: max(20px, env(safe-area-inset-bottom));
+      transform: translate(-50%, 16px);
+      max-width: calc(100vw - 32px);
+      background: rgba(40, 4, 7, 0.95);
+      color: var(--gold-1);
+      border: 1px solid var(--gold-2);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-align: center;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      z-index: 50;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    /* Modal xem trước & lưu ảnh thiệp (hữu ích cho Zalo / iOS Safari) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 2, 4, 0.84);
+      backdrop-filter: blur(6px);
+      z-index: 60;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+
+    .modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 380px;
+      background: linear-gradient(180deg, #5d080e, #3b0306);
+      border: 1px solid rgba(243, 206, 116, 0.5);
+      border-radius: 18px;
+      padding: 16px;
+      text-align: center;
+      box-shadow: 0 22px 55px rgba(0, 0, 0, 0.7);
+    }
+
+    .modal-title {
+      font-family: var(--font-serif);
+      font-size: 1.05rem;
+      color: var(--gold-1);
+      margin-bottom: 10px;
+    }
+
+    .preview-img {
+      width: 100%;
+      max-height: 60dvh;
+      object-fit: contain;
+      border-radius: 12px;
+      border: 1px solid rgba(243, 206, 116, 0.35);
+      margin-bottom: 10px;
+      background: #420408;
+    }
+
+    .modal-tip {
+      font-size: 0.78rem;
+      color: var(--text-soft);
+      margin-bottom: 12px;
+      line-height: 1.45;
+    }
+
+    .modal-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    /* Animations */
+    @keyframes gentleWiggle {
+      0%, 100% { transform: rotate(-2.2deg) translateY(0); }
+      25% { transform: rotate(2.4deg) translateY(-4px); }
+      50% { transform: rotate(-1.6deg) translateY(0); }
+      75% { transform: rotate(1.8deg) translateY(-3px); }
+    }
+
+    @keyframes fastShake {
+      0%, 100% { transform: rotate(0deg) scale(1); }
+      15% { transform: rotate(-11deg) scale(1.04); }
+      30% { transform: rotate(11deg) scale(1.06); }
+      45% { transform: rotate(-10deg) scale(1.06); }
+      60% { transform: rotate(9deg) scale(1.05); }
+      75% { transform: rotate(-6deg) scale(1.02); }
+      90% { transform: rotate(4deg) scale(1); }
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { opacity: 0.55; transform: scale(0.95); }
+      50% { opacity: 0.95; transform: scale(1.08); }
+    }
+
+    @keyframes sheen {
+      0%, 60% { left: -75%; }
+      100% { left: 135%; }
+    }
+
+    @keyframes revealCard {
+      0% { opacity: 0; transform: translateY(14px) scale(0.97); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* =========================================================
+     * RESPONSIVE BREAKPOINTS (Mobile nhỏ -> Tablet -> Desktop)
+     * ========================================================= */
+
+    /* Điện thoại màn hình nhỏ (<= 375px) */
+    @media (max-width: 375px) {
+      .ornate-frame { padding: 8px; border-radius: 18px; }
+      .ornate-inner { padding: 20px 14px 18px; }
+      .envelope-wrap { width: 150px; height: 192px; margin-bottom: 14px; }
+      .envelope-svg { width: 136px; height: 182px; }
+      .wish-text { font-size: 1.03rem; line-height: 1.6; }
+      .lucky-grid { grid-template-columns: 1fr; }
+      .lucky-num-box {
+        flex-direction: row;
+        justify-content: space-between;
+        padding: 10px 13px;
+      }
+      .lucky-num-box .lucky-label { margin-bottom: 0; }
+      .btn-primary { padding: 13px 16px; font-size: 0.93rem; }
+      .btn-secondary { padding: 11px 10px; font-size: 0.82rem; }
+    }
+
+    /* Điện thoại siêu nhỏ (<= 330px) */
+    @media (max-width: 330px) {
+      .secondary-actions,
+      .modal-actions {
+        grid-template-columns: 1fr;
+      }
+      .year-pill { font-size: 0.66rem; padding: 4px 10px; }
+    }
+
+    /* Điện thoại xoay ngang hoặc màn hình chiều cao thấp */
+    @media (max-height: 660px) and (orientation: landscape) {
+      .app-shell { max-width: 560px; gap: 10px; }
+      .ornate-inner { padding: 18px 22px; }
+      .envelope-wrap { width: 136px; height: 170px; margin: 2px auto 12px; }
+      .envelope-svg { width: 122px; height: 162px; }
+      .intro-note { max-width: 420px; margin-bottom: 14px; }
+      .wish-box { padding: 12px 14px; margin-bottom: 12px; }
+      .preview-img { max-height: 46dvh; }
+    }
+
+    /* Máy tính bảng (Tablet: >= 640px) */
+    @media (min-width: 640px) {
+      body { padding: 28px 24px; }
+      .app-shell { max-width: 540px; gap: 20px; }
+      .hero-title { font-size: 2.15rem; }
+      .hero-subtitle { font-size: 1rem; }
+      .ornate-frame { padding: 12px; border-radius: 26px; }
+      .ornate-inner { padding: 34px 32px 28px; border-radius: 18px; }
+      .envelope-wrap { width: 196px; height: 244px; margin: 10px auto 22px; }
+      .envelope-svg { width: 174px; height: 230px; }
+      .intro-note { font-size: 1rem; max-width: 360px; }
+      .fortune-name { font-size: 2.35rem; }
+      .wish-box { padding: 22px 20px; margin: 6px 0 20px; }
+      .wish-text { font-size: 1.24rem; line-height: 1.72; }
+      .lucky-item { padding: 14px 16px; }
+      .lucky-value { font-size: 0.94rem; }
+      .lucky-num-box { min-width: 112px; }
+      .lucky-number { font-size: 1.55rem; }
+      .btn-primary { padding: 15px 24px; font-size: 1.02rem; }
+      .btn-secondary { padding: 13px 16px; font-size: 0.92rem; }
+      .modal-card { max-width: 430px; padding: 20px; }
+      .preview-img { max-height: 64dvh; }
+    }
+
+    /* Máy tính / Màn hình lớn (Desktop: >= 1024px) */
+    @media (min-width: 1024px) {
+      .app-shell { max-width: 600px; }
+      .hero-title { font-size: 2.35rem; }
+      .ornate-inner { padding: 38px 40px 32px; }
+      .wish-text { font-size: 1.3rem; }
+      .modal-card { max-width: 460px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .envelope-wrap, .envelope-glow, .btn-primary::after {
+        animation: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Hiệu ứng hoa đào, hoa mai & pháo hoa lấp lánh -->
+  <canvas id="fx-canvas" aria-hidden="true"></canvas>
+
+  <main class="app-shell">
+    <!-- Thanh trên -->
+    <div class="top-bar">
+      <span class="year-pill">✦ Xuân Đinh Mùi 2027</span>
+      <button id="sound-toggle" class="sound-btn" type="button" aria-label="Bật hoặc tắt âm thanh" title="Bật/Tắt âm thanh">
+        <svg id="icon-sound-on" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+          <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+        </svg>
+        <svg id="icon-sound-off" class="hidden" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <line x1="23" y1="9" x2="17" y2="15"></line>
+          <line x1="17" y1="9" x2="23" y2="15"></line>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Tiêu đề -->
+    <header class="hero-header">
+      <h1 class="hero-title">CHÚC MỪNG NĂM MỚI 2027</h1>
+      <div class="hero-divider" aria-hidden="true">
+        <span></span>
+        <div class="diamond"></div>
+        <span></span>
+      </div>
+      <p class="hero-subtitle">Quẻ May Mắn Đầu Xuân</p>
+    </header>
+
+    <!-- Khung nội dung chính -->
+    <section class="ornate-frame" aria-live="polite">
+      <div class="ornate-inner">
+        <!-- 4 góc hoa văn cổ điển SVG -->
+        <svg class="corner corner-tl" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <path d="M2 26V8C2 4.686 4.686 2 8 2H26" stroke="#f3ce74" stroke-width="1.6"/>
+          <path d="M7 22V10C7 8.343 8.343 7 10 7H22" stroke="#f3ce74" stroke-width="1" stroke-opacity="0.7"/>
+          <circle cx="7" cy="7" r="1.8" fill="#f3ce74"/>
+        </svg>
+        <svg class="corner corner-tr" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <path d="M2 26V8C2 4.686 4.686 2 8 2H26" stroke="#f3ce74" stroke-width="1.6"/>
+          <path d="M7 22V10C7 8.343 8.343 7 10 7H22" stroke="#f3ce74" stroke-width="1" stroke-opacity="0.7"/>
+          <circle cx="7" cy="7" r="1.8" fill="#f3ce74"/>
+        </svg>
+        <svg class="corner corner-bl" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <path d="M2 26V8C2 4.686 4.686 2 8 2H26" stroke="#f3ce74" stroke-width="1.6"/>
+          <path d="M7 22V10C7 8.343 8.343 7 10 7H22" stroke="#f3ce74" stroke-width="1" stroke-opacity="0.7"/>
+          <circle cx="7" cy="7" r="1.8" fill="#f3ce74"/>
+        </svg>
+        <svg class="corner corner-br" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <path d="M2 26V8C2 4.686 4.686 2 8 2H26" stroke="#f3ce74" stroke-width="1.6"/>
+          <path d="M7 22V10C7 8.343 8.343 7 10 7H22" stroke="#f3ce74" stroke-width="1" stroke-opacity="0.7"/>
+          <circle cx="7" cy="7" r="1.8" fill="#f3ce74"/>
+        </svg>
+
+        <!-- GIAI ĐOẠN 1: Phong bao lì xì rung nhẹ -->
+        <div id="stage-intro" class="stage envelope-stage">
+          <div id="envelope-trigger" class="envelope-wrap" role="button" tabindex="0" aria-label="Chạm vào phong bao lì xì để mở lời chúc">
+            <div class="envelope-glow"></div>
+            <svg class="envelope-svg" viewBox="0 0 180 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="envBody" x1="20" y1="10" x2="160" y2="230" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#C81D25"/>
+                  <stop offset="0.55" stop-color="#9A0F17"/>
+                  <stop offset="1" stop-color="#6B070D"/>
+                </linearGradient>
+                <linearGradient id="envFlap" x1="90" y1="12" x2="90" y2="112" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#DE2931"/>
+                  <stop offset="1" stop-color="#9A0F17"/>
+                </linearGradient>
+                <linearGradient id="goldSeal" x1="60" y1="78" x2="120" y2="138" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#FFF2C2"/>
+                  <stop offset="0.5" stop-color="#F2C864"/>
+                  <stop offset="1" stop-color="#C98D26"/>
+                </linearGradient>
+              </defs>
+              <!-- Thân phong bao -->
+              <rect x="14" y="14" width="152" height="212" rx="18" fill="url(#envBody)" stroke="#F3CE74" stroke-width="2.2"/>
+              <!-- Viền trong -->
+              <rect x="23" y="23" width="134" height="194" rx="12" stroke="#F3CE74" stroke-opacity="0.45" stroke-width="1"/>
+              <!-- Nắp phong bao -->
+              <path d="M16 32C16 22 24 15 34 15H146C156 15 164 22 164 32V74C164 80 159 86 152 89L98 111C93 113 87 113 82 111L28 89C21 86 16 80 16 74V32Z" fill="url(#envFlap)" stroke="#F3CE74" stroke-width="1.8"/>
+              <!-- Con dấu tròn vàng kim -->
+              <circle cx="90" cy="108" r="29" fill="url(#goldSeal)" stroke="#FFF5D4" stroke-width="1.5"/>
+              <circle cx="90" cy="108" r="23" stroke="#7A0B11" stroke-opacity="0.55" stroke-width="1" stroke-dasharray="3 2"/>
+              <text x="90" y="116" text-anchor="middle" fill="#6D080E" font-family="Georgia, serif" font-size="23" font-weight="700">LỘC</text>
+              <!-- Hoa văn dưới -->
+              <path d="M52 178H128" stroke="#F3CE74" stroke-opacity="0.5" stroke-width="1"/>
+              <text x="90" y="198" text-anchor="middle" fill="#F7DC94" font-family="Georgia, serif" font-size="13" letter-spacing="3" font-weight="700">2027</text>
+            </svg>
+          </div>
+
+          <p class="intro-note">
+            Chạm vào phong bao lì xì hoặc nhấn nút bên dưới để nhận <strong>1 quẻ may mắn duy nhất</strong> dành riêng cho bạn trong năm 2027.
+          </p>
+
+          <button id="btn-open" class="btn-primary" type="button">
+            <span>✨ Mở Lời Chúc Đầu Xuân</span>
+          </button>
+        </div>
+
+        <!-- GIAI ĐOẠN 2: Kết quả Quẻ May Mắn -->
+        <div id="stage-result" class="stage result-stage hidden">
+          <div class="fortune-meta">
+            <span id="fortune-topic" class="badge">Tài Lộc</span>
+            <span id="fortune-index" class="badge badge-num">Quẻ số 01</span>
+          </div>
+
+          <div class="fortune-seal">
+            <h2 id="fortune-name" class="fortune-name">ĐẠI CÁT</h2>
+          </div>
+
+          <div class="wish-box">
+            <p id="fortune-wish" class="wish-text"></p>
+          </div>
+
+          <div class="lucky-grid">
+            <div class="lucky-item">
+              <span class="lucky-label">✦ Gợi ý đầu năm</span>
+              <p id="fortune-tip" class="lucky-value"></p>
+            </div>
+            <div class="lucky-item lucky-num-box">
+              <span class="lucky-label">Số may mắn</span>
+              <span id="fortune-number" class="lucky-number">68</span>
+            </div>
+          </div>
+
+          <div class="actions">
+            <button id="btn-share" class="btn-primary" type="button">
+              <span>📲 Chia Sẻ Quẻ Đầu Xuân</span>
+            </button>
+
+            <div class="secondary-actions">
+              <button id="btn-copy" class="btn-secondary" type="button">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                </svg>
+                <span>Sao chép</span>
+              </button>
+
+              <button id="btn-save" class="btn-secondary" type="button">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                  <polyline points="7 10 12 15 17 10"></polyline>
+                  <line x1="12" y1="15" x2="12" y2="3"></line>
+                </svg>
+                <span>Lưu ảnh thiệp</span>
+              </button>
+            </div>
+          </div>
+
+          <p id="progress-hint" class="progress-hint"></p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer-note">
+      Chúc bạn một năm 2027 an khang, rực rỡ và trọn vẹn yêu thương ✦
+    </footer>
+  </main>
+
+  <!-- Toast thông báo -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- Modal xem trước & tải ảnh thiệp -->
+  <div id="card-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <h3 id="modal-title" class="modal-title">Thiệp Quẻ Đầu Xuân 2027</h3>
+      <img id="preview-img" class="preview-img" alt="Ảnh thiệp chúc mừng năm mới 2027" />
+      <p class="modal-tip">Nhấn "Tải ảnh về" hoặc nhấn giữ trực tiếp lên ảnh để lưu vào điện thoại.</p>
+      <div class="modal-actions">
+        <button id="btn-download-img" class="btn-primary" type="button" style="padding: 11px 12px; font-size: 0.86rem;">Tải ảnh về</button>
+        <button id="btn-close-modal" class="btn-secondary" type="button">Đóng</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      "use strict";
+
+      /* =========================================================
+       * 1. DANH SÁCH 30 QUẺ & LỜI CHÚC NĂM MỚI 2027 (6 CHỦ ĐỀ)
+       * ========================================================= */
+      const FORTUNES = [
+        // --- BÌNH AN (5) ---
+        {
+          id: 1,
+          topic: "Bình An",
+          name: "Thượng Thượng",
+          wish: "Chúc bạn năm 2027 tâm luôn tĩnh lặng giữa bộn bề, bước đi nào cũng vững vàng, mỗi sớm mai thức dậy đều thấy lòng nhẹ nhàng và bình yên.",
+          tip: "Uống một tách trà ấm vào sáng đầu năm và gửi lời cảm ơn đến chính mình.",
+          number: "08"
+        },
+        {
+          id: 2,
+          topic: "Bình An",
+          name: "An Nhiên",
+          wish: "Mong năm mới gói ghém lại mọi muộn phiền cũ, mở ra trước mắt bạn những ngày nắng ấm, nhà cửa êm đềm và vạn dặm bình an.",
+          tip: "Dành 10 phút dọn gọn góc bàn hoặc đặt một nhành hoa tươi đầu xuân.",
+          number: "16"
+        },
+        {
+          id: 3,
+          topic: "Bình An",
+          name: "Cát Tường",
+          wish: "Chúc bạn suốt bốn mùa Đinh Mùi 2027 đi đến đâu cũng gặp người hiền, làm việc gì cũng thuận lòng, bình an che chở từng chặng đường.",
+          tip: "Chủ động mỉm cười và chúc Tết người đầu tiên bạn gặp hôm nay.",
+          number: "27"
+        },
+        {
+          id: 4,
+          topic: "Bình An",
+          name: "Thuận Hòa",
+          wish: "Năm mới cầu chúc gia đạo hưng thịnh, trên dưới thuận hòa, tiếng cười luôn rộn ràng trong mái ấm và bình an ở lại trọn vẹn cả năm.",
+          tip: "Chụp một bức ảnh kỷ niệm thật ấm áp cùng gia đình hoặc người thân.",
+          number: "09"
+        },
+        {
+          id: 5,
+          topic: "Bình An",
+          name: "Vạn An",
+          wish: "Chúc bạn một năm 2027 không cần vội vã nhưng mọi điều tốt đẹp đều đến đúng lúc, bão giông dừng ngoài cửa, chỉ còn bình yên ở lại.",
+          tip: "Viết xuống 3 điều bạn biết ơn nhất từ năm cũ vào sổ tay hoặc điện thoại.",
+          number: "22"
+        },
+
+        // --- SỨC KHỎE (5) ---
+        {
+          id: 6,
+          topic: "Sức Khỏe",
+          name: "An Khang",
+          wish: "Chúc bạn năm mới thân tâm khỏe mạnh, ăn ngon ngủ yên, năng lượng lúc nào cũng tràn đầy để tận hưởng trọn vẹn từng khoảnh khắc đẹp.",
+          tip: "Đi bộ hít thở khí trời buổi sáng ít nhất 15 phút trong ngày đầu xuân.",
+          number: "18"
+        },
+        {
+          id: 7,
+          topic: "Sức Khỏe",
+          name: "Trường Thọ",
+          wish: "Kính chúc bạn và gia đình một năm 2027 dồi dào sức khỏe, tinh thần phơi phới, mỗi ngày đều căng tràn sức sống như chồi non mùa xuân.",
+          tip: "Gọi điện hoặc thăm hỏi sức khỏe ông bà, cha mẹ ngay hôm nay.",
+          number: "39"
+        },
+        {
+          id: 8,
+          topic: "Sức Khỏe",
+          name: "Minh Mẫn",
+          wish: "Mong năm mới mang đến cho bạn giấc ngủ sâu, đôi mắt sáng và trái tim kiên cường, đủ sức khỏe để chinh phục mọi ước mơ lớn nhỏ.",
+          tip: "Uống đủ nước và dành cho mình một buổi tối ngủ sớm không thiết bị điện tử.",
+          number: "05"
+        },
+        {
+          id: 9,
+          topic: "Sức Khỏe",
+          name: "Xuân Sắc",
+          wish: "Chúc bạn năm 2027 lúc nào cũng rạng rỡ, tươi trẻ từ thần thái đến nụ cười, mọi mệt mỏi tan biến, chỉ còn sự nhẹ nhõm và khỏe khoắn.",
+          tip: "Chọn một môn vận động nhẹ yêu thích để bắt đầu trong tháng Giêng.",
+          number: "24"
+        },
+        {
+          id: 10,
+          topic: "Sức Khỏe",
+          name: "Khang Ninh",
+          wish: "Năm Đinh Mùi chúc bạn dẻo dai bền bỉ, tâm trí thư thái, biết yêu thương và lắng nghe cơ thể mình nhiều hơn mỗi ngày.",
+          tip: "Thưởng thức một bữa ăn thanh đạm, ấm nóng cùng những người thân yêu.",
+          number: "12"
+        },
+
+        // --- HỌC TẬP / CÔNG VIỆC (5) ---
+        {
+          id: 11,
+          topic: "Công Việc",
+          name: "Đại Cát",
+          wish: "Chúc bạn năm 2027 khai xuân rực rỡ, sự nghiệp hanh thông, mọi dự định ấp ủ đều gặp thời cơ vàng để bứt phá ngoạn mục.",
+          tip: "Viết rõ 1 mục tiêu quan trọng nhất của năm 2027 và dán ở nơi dễ thấy.",
+          number: "88"
+        },
+        {
+          id: 12,
+          topic: "Học Tập",
+          name: "Đăng Khoa",
+          wish: "Chúc bạn năm mới trí tuệ khai mở, học một hiểu mười, thi cử đỗ đạt, mọi nỗ lực thầm lặng đều nở hoa thành trái ngọt xứng đáng.",
+          tip: "Khai bút đầu xuân bằng một câu châm ngôn hoặc kế hoạch học tập nhỏ.",
+          number: "10"
+        },
+        {
+          id: 13,
+          topic: "Công Việc",
+          name: "Thăng Tiến",
+          wish: "Mong năm 2027 mở ra những cánh cửa mới đầy triển vọng, quý nhân đồng hành, đồng nghiệp tin yêu và thành tựu nối tiếp thành tựu.",
+          tip: "Gửi lời chúc Tết chân thành đến một người thầy, sếp hoặc cộng sự quý mến.",
+          number: "66"
+        },
+        {
+          id: 14,
+          topic: "Học Tập",
+          name: "Khai Vận",
+          wish: "Chúc bạn luôn giữ được ngọn lửa tò mò và bản lĩnh kiên trì; mỗi kỹ năng mới bạn học trong năm nay sẽ là chìa khóa mở ra cơ hội lớn.",
+          tip: "Chọn một cuốn sách hay để đọc chương đầu tiên trong tuần lễ đầu năm.",
+          number: "07"
+        },
+        {
+          id: 15,
+          topic: "Công Việc",
+          name: "Thành Công",
+          wish: "Năm mới chúc bạn tay làm hàm nhai, ý tưởng tuôn trào, mọi kế hoạch đều đi đúng quỹ đạo và mang về kết quả vượt ngoài mong đợi.",
+          tip: "Sắp xếp lại danh sách việc cần làm để sẵn sàng khởi động thật gọn gàng.",
+          number: "29"
+        },
+
+        // --- TÀI LỘC (5) ---
+        {
+          id: 16,
+          topic: "Tài Lộc",
+          name: "Tài Lộc",
+          wish: "Chúc bạn năm 2027 tiền vào như nước, lộc lá đầy nhà, làm ăn phát đạt, chi tiêu thoải mái mà ví lúc nào cũng rủng rỉnh.",
+          tip: "Giữ lại một tờ tiền lì xì mới trong ví như biểu tượng giữ lộc cả năm.",
+          number: "68"
+        },
+        {
+          id: 17,
+          topic: "Tài Lộc",
+          name: "Phú Quý",
+          wish: "Xuân Đinh Mùi kính chúc bạn công danh rạng rỡ, tài vận hanh thông, đầu tư sáng suốt và gặt hái thật nhiều thành quả sung túc.",
+          tip: "Đặt một mục tiêu tiết kiệm nhỏ và bắt đầu ngay từ khoản lộc đầu năm.",
+          number: "86"
+        },
+        {
+          id: 18,
+          topic: "Tài Lộc",
+          name: "Hưng Thịnh",
+          wish: "Chúc bạn năm mới buôn may bán đắt, cơ hội sinh lời tìm đến tận cửa, phúc lộc song toàn, cả năm đủ đầy và thịnh vượng.",
+          tip: "Mặc hoặc mang theo một điểm nhấn màu đỏ, vàng kim trong ngày du xuân.",
+          number: "79"
+        },
+        {
+          id: 19,
+          topic: "Tài Lộc",
+          name: "Hoàng Kim",
+          wish: "Mong năm 2027 là năm rực rỡ về tài chính của bạn: công sức bỏ ra đều được đền đáp xứng đáng, lộc đến bất ngờ từ những điều tử tế.",
+          tip: "Chia sẻ một phong bao lì xì nhỏ cho trẻ em hoặc người lớn tuổi lấy hên.",
+          number: "99"
+        },
+        {
+          id: 20,
+          topic: "Tài Lộc",
+          name: "Vượng Phát",
+          wish: "Chúc bạn đón lộc đầu xuân thật đậm, tài khí dồi dào suốt bốn mùa, mọi giao dịch thuận lợi và cuộc sống ngày càng sung túc.",
+          tip: "Mở cửa đón ánh nắng sớm và giữ không gian sống luôn sáng sủa, ngăn nắp.",
+          number: "38"
+        },
+
+        // --- TÌNH DUYÊN (5) ---
+        {
+          id: 21,
+          topic: "Tình Duyên",
+          name: "Hồng Vận",
+          wish: "Chúc bạn năm 2027 trái tim luôn rộn ràng yêu thương, người có đôi thêm gắn kết mặn nồng, người còn lẻ bóng sớm gặp đúng chân ái.",
+          tip: "Mở lòng tham gia một buổi gặp gỡ bạn bè hoặc du xuân cùng người thân.",
+          number: "02"
+        },
+        {
+          id: 22,
+          topic: "Tình Duyên",
+          name: "Đào Hoa",
+          wish: "Mong mùa xuân mới mang đến cho bạn những cuộc gặp gỡ thật duyên, ánh mắt đồng điệu và một mối nhân duyên dịu dàng, bền lâu.",
+          tip: "Chủ động nhắn tin hỏi thăm một người bạn lâu ngày chưa trò chuyện.",
+          number: "14"
+        },
+        {
+          id: 23,
+          topic: "Tình Duyên",
+          name: "Tương Phùng",
+          wish: "Chúc bạn đi qua năm 2027 luôn có người kề vai sẻ chia, thấu hiểu từng điều nhỏ bé và cùng nhau viết nên thật nhiều kỷ niệm đẹp.",
+          tip: "Nói một lời khen hoặc lời cảm ơn chân thành đến người bạn trân quý.",
+          number: "21"
+        },
+        {
+          id: 24,
+          topic: "Tình Duyên",
+          name: "Như Ý",
+          wish: "Năm mới cầu chúc chuyện tình cảm của bạn ngọt ngào như mứt Tết, ít hiểu lầm, nhiều bao dung và luôn giữ được sự rung động thuở ban đầu.",
+          tip: "Lên kế hoạch cho một buổi hẹn cà phê hoặc dạo phố đầu xuân thật nhẹ nhàng.",
+          number: "06"
+        },
+        {
+          id: 25,
+          topic: "Tình Duyên",
+          name: "Hòa Hợp",
+          wish: "Chúc bạn luôn được yêu thương đúng cách, trân trọng đúng giá trị và tìm thấy cảm giác an toàn, ấm áp bên những người thương mình thật lòng.",
+          tip: "Tặng một món quà nhỏ hoặc một lời chúc viết tay cho người đặc biệt.",
+          number: "52"
+        },
+
+        // --- HẠNH PHÚC (5) ---
+        {
+          id: 26,
+          topic: "Hạnh Phúc",
+          name: "Viên Mãn",
+          wish: "Chúc bạn năm 2027 trọn vẹn niềm vui, ước gì được nấy, mỗi ngày trôi qua đều có ít nhất một lý do để mỉm cười thật tươi.",
+          tip: "Lưu giữ một khoảnh khắc đẹp của ngày hôm nay bằng ảnh hoặc vài dòng nhật ký.",
+          number: "10"
+        },
+        {
+          id: 27,
+          topic: "Hạnh Phúc",
+          name: "Hỷ Lạc",
+          wish: "Mong tin vui nối tiếp tin vui gõ cửa nhà bạn suốt năm Đinh Mùi, lòng luôn rộn rã niềm hứng khởi và hạnh phúc lan tỏa đến mọi người xung quanh.",
+          tip: "Tự thưởng cho mình một món ăn hoặc thức uống yêu thích trong dịp Tết.",
+          number: "33"
+        },
+        {
+          id: 28,
+          topic: "Hạnh Phúc",
+          name: "Sum Vầy",
+          wish: "Chúc bạn năm mới luôn đủ thời gian cho những người mình yêu thương, mâm cơm gia đình luôn ấm nóng và tiếng cười chẳng bao giờ vơi.",
+          tip: "Dành trọn một buổi không vướng bận công việc để trò chuyện cùng gia đình.",
+          number: "19"
+        },
+        {
+          id: 29,
+          topic: "Hạnh Phúc",
+          name: "Rạng Rỡ",
+          wish: "Chúc năm 2027 đối xử thật dịu dàng với bạn: những điều tốt đẹp cũ ở lại, niềm vui mới ùa về, sống rực rỡ theo cách khiến bạn hạnh phúc nhất.",
+          tip: "Chia sẻ quẻ may mắn này cho một người bạn để nhân đôi niềm vui đầu năm.",
+          number: "77"
+        },
+        {
+          id: 30,
+          topic: "Hạnh Phúc",
+          name: "Vạn Sự Như Ý",
+          wish: "Kính chúc bạn một năm 2027 phúc đầy nhà, lộc đầy tay, tình đầy tim — mọi ước nguyện lành đều hóa thành hiện thực đẹp đẽ.",
+          tip: "Hít một hơi thật sâu, nhắm mắt ước một điều thật đẹp cho năm 2027.",
+          number: "27"
+        }
+      ];
+
+      /* =========================================================
+       * 2. KHÓA MỖI THIẾT BỊ CHỈ GIEO QUẺ 1 LẦN DUY NHẤT
+       *    (Lưu song song localStorage + Cookie để bền vững trên mobile)
+       * ========================================================= */
+      const STORAGE_KEY = "tet2027_fortune_locked_v1";
+      let currentFortune = null;
+      let claimedAt = null;
+
+      function readCookie(name) {
+        try {
+          const match = document.cookie.match(new RegExp("(?:^|; )" + name + "=([^;]*)"));
+          return match ? decodeURIComponent(match[1]) : null;
+        } catch (_) {
+          return null;
+        }
+      }
+
+      function writeCookie(name, value, days) {
+        try {
+          const expires = new Date(Date.now() + days * 864e5).toUTCString();
+          document.cookie = `${name}=${encodeURIComponent(value)}; expires=${expires}; path=/; SameSite=Lax`;
+        } catch (_) {
+          // Bỏ qua nếu trình duyệt chặn cookie
+        }
+      }
+
+      function loadSavedClaim() {
+        let raw = null;
+        try {
+          raw = localStorage.getItem(STORAGE_KEY);
+        } catch (_) {}
+        if (!raw) raw = readCookie(STORAGE_KEY);
+        if (!raw) return null;
+
+        try {
+          const parsed = JSON.parse(raw);
+          const found = FORTUNES.find((f) => f.id === Number(parsed.id));
+          if (!found) return null;
+          return { fortune: found, time: parsed.time || null };
+        } catch (_) {
+          return null;
+        }
+      }
+
+      function saveClaim(fortune) {
+        const payload = JSON.stringify({
+          id: fortune.id,
+          time: new Date().toISOString()
+        });
+        try {
+          localStorage.setItem(STORAGE_KEY, payload);
+        } catch (_) {}
+        writeCookie(STORAGE_KEY, payload, 180);
+        claimedAt = new Date().toISOString();
+      }
+
+      function drawRandomFortuneOnce() {
+        const idx = Math.floor(Math.random() * FORTUNES.length);
+        return FORTUNES[idx];
+      }
+
+      function formatClaimTime(iso) {
+        if (!iso) return "";
+        try {
+          const d = new Date(iso);
+          return d.toLocaleString("vi-VN", {
+            hour: "2-digit",
+            minute: "2-digit",
+            day: "2-digit",
+            month: "2-digit",
+            year: "numeric"
+          });
+        } catch (_) {
+          return "";
+        }
+      }
+
+      /* =========================================================
+       * 3. ÂM THANH CHUÔNG XUÂN NHẸ NHÀNG (WEB AUDIO API)
+       * ========================================================= */
+      let soundEnabled = true;
+      let audioCtx = null;
+
+      function playChime() {
+        if (!soundEnabled) return;
+        try {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          if (!AudioContextClass) return;
+          if (!audioCtx) audioCtx = new AudioContextClass();
+          if (audioCtx.state === "suspended") audioCtx.resume();
+
+          // Hợp âm ngũ cung phương Đông nhẹ nhàng (C5 - E5 - G5 - C6)
+          const notes = [523.25, 659.25, 783.99, 1046.5];
+          const now = audioCtx.currentTime;
+
+          notes.forEach((freq, idx) => {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = "sine";
+            osc.frequency.setValueAtTime(freq, now + idx * 0.065);
+
+            gain.gain.setValueAtTime(0.0001, now + idx * 0.065);
+            gain.gain.exponentialRampToValueAtTime(0.06, now + idx * 0.065 + 0.02);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.065 + 0.65);
+
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now + idx * 0.065);
+            osc.stop(now + idx * 0.065 + 0.7);
+          });
+        } catch (_) {
+          // Bỏ qua nếu thiết bị chặn AudioContext
+        }
+      }
+
+      /* =========================================================
+       * 4. HIỆU ỨNG HOA ĐÀO / HOA MAI RƠI & PHÁO HOA LẤP LÁNH
+       * ========================================================= */
+      const canvas = document.getElementById("fx-canvas");
+      const ctx = canvas.getContext("2d");
+      const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      let W = 0;
+      let H = 0;
+      const petals = [];
+      const sparkles = [];
+      const bursts = [];
+
+      function resizeCanvas() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        W = window.innerWidth;
+        H = window.innerHeight;
+        canvas.width = Math.floor(W * dpr);
+        canvas.height = Math.floor(H * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function createPetal(randomY = false) {
+        const isMai = Math.random() > 0.48; // 52% hoa mai vàng, 48% hoa đào hồng
+        return {
+          x: Math.random() * W,
+          y: randomY ? Math.random() * H : -20,
+          size: 5.5 + Math.random() * 6.5,
+          speedY: 0.45 + Math.random() * 0.85,
+          speedX: -0.35 + Math.random() * 0.7,
+          swingAmp: 0.4 + Math.random() * 0.9,
+          swingFreq: 0.008 + Math.random() * 0.015,
+          angle: Math.random() * Math.PI * 2,
+          spin: (-0.02 + Math.random() * 0.04),
+          alpha: 0.45 + Math.random() * 0.45,
+          color: isMai ? "#f8d36a" : "#ff9eb5",
+          phase: Math.random() * 100
+        };
+      }
+
+      function createSparkle() {
+        return {
+          x: Math.random() * W,
+          y: Math.random() * H,
+          r: 0.8 + Math.random() * 1.6,
+          phase: Math.random() * Math.PI * 2,
+          speed: 0.02 + Math.random() * 0.035
+        };
+      }
+
+      function spawnFireworkBurst(cx, cy, count = 26) {
+        if (reduceMotion) return;
+        const colors = ["#fff3c4", "#f5cd6d", "#ff9eb5", "#ffcf56", "#ffffff"];
+        for (let i = 0; i < count; i++) {
+          const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.25;
+          const speed = 1.6 + Math.random() * 3.8;
+          bursts.push({
+            x: cx,
+            y: cy,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - 0.8,
+            life: 1,
+            decay: 0.016 + Math.random() * 0.016,
+            size: 1.8 + Math.random() * 2.2,
+            color: colors[Math.floor(Math.random() * colors.length)]
+          });
+        }
+      }
+
+      function initFX() {
+        resizeCanvas();
+        if (reduceMotion) return;
+
+        const petalCount = W < 500 ? 18 : 28;
+        const sparkleCount = W < 500 ? 22 : 34;
+        for (let i = 0; i < petalCount; i++) petals.push(createPetal(true));
+        for (let i = 0; i < sparkleCount; i++) sparkles.push(createSparkle());
+
+        let tick = 0;
+        function animate() {
+          ctx.clearRect(0, 0, W, H);
+          tick++;
+
+          // Kim tuyến lấp lánh nhẹ
+          for (let i = 0; i < sparkles.length; i++) {
+            const s = sparkles[i];
+            s.phase += s.speed;
+            const a = (Math.sin(s.phase) + 1) * 0.25;
+            ctx.beginPath();
+            ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(255, 232, 163, ${a.toFixed(3)})`;
+            ctx.fill();
+          }
+
+          // Cánh hoa đào / hoa mai rơi
+          for (let i = 0; i < petals.length; i++) {
+            const p = petals[i];
+            p.y += p.speedY;
+            p.x += p.speedX + Math.sin(tick * p.swingFreq + p.phase) * p.swingAmp * 0.35;
+            p.angle += p.spin;
+
+            if (p.y > H + 20 || p.x < -30 || p.x > W + 30) {
+              petals[i] = createPetal(false);
+              continue;
+            }
+
+            ctx.save();
+            ctx.translate(p.x, p.y);
+            ctx.rotate(p.angle);
+            ctx.globalAlpha = p.alpha;
+            ctx.fillStyle = p.color;
+            ctx.beginPath();
+            ctx.ellipse(0, 0, p.size * 0.55, p.size, 0, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+          }
+
+          // Pháo hoa nhỏ khi mở quẻ
+          for (let i = bursts.length - 1; i >= 0; i--) {
+            const b = bursts[i];
+            b.x += b.vx;
+            b.y += b.vy;
+            b.vy += 0.05;
+            b.vx *= 0.985;
+            b.life -= b.decay;
+
+            if (b.life <= 0) {
+              bursts.splice(i, 1);
+              continue;
+            }
+
+            ctx.save();
+            ctx.globalAlpha = Math.max(0, b.life);
+            ctx.fillStyle = b.color;
+            ctx.beginPath();
+            ctx.arc(b.x, b.y, b.size * b.life, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+          }
+
+          requestAnimationFrame(animate);
+        }
+
+        requestAnimationFrame(animate);
+      }
+
+      window.addEventListener("resize", resizeCanvas, { passive: true });
+      initFX();
+
+      /* =========================================================
+       * 5. GIAO DIỆN & TƯƠNG TÁC NGƯỜI DÙNG
+       * ========================================================= */
+      const stageIntro = document.getElementById("stage-intro");
+      const stageResult = document.getElementById("stage-result");
+      const envelopeTrigger = document.getElementById("envelope-trigger");
+      const btnOpen = document.getElementById("btn-open");
+      const btnShare = document.getElementById("btn-share");
+      const btnCopy = document.getElementById("btn-copy");
+      const btnSave = document.getElementById("btn-save");
+      const soundToggle = document.getElementById("sound-toggle");
+      const iconSoundOn = document.getElementById("icon-sound-on");
+      const iconSoundOff = document.getElementById("icon-sound-off");
+
+      const elTopic = document.getElementById("fortune-topic");
+      const elIndex = document.getElementById("fortune-index");
+      const elName = document.getElementById("fortune-name");
+      const elWish = document.getElementById("fortune-wish");
+      const elTip = document.getElementById("fortune-tip");
+      const elNumber = document.getElementById("fortune-number");
+      const elProgress = document.getElementById("progress-hint");
+
+      const toastEl = document.getElementById("toast");
+      const modalEl = document.getElementById("card-modal");
+      const previewImg = document.getElementById("preview-img");
+      const btnDownloadImg = document.getElementById("btn-download-img");
+      const btnCloseModal = document.getElementById("btn-close-modal");
+
+      let toastTimer = null;
+      let latestCardDataUrl = "";
+      let isAnimating = false;
+
+      function showToast(message) {
+        toastEl.textContent = message;
+        toastEl.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2500);
+      }
+
+      function buildShareText(fortune) {
+        return [
+          "🧧 CHÚC MỪNG NĂM MỚI 2027 — QUẺ MAY MẮN ĐẦU XUÂN",
+          `✦ Quẻ: ${fortune.name.toUpperCase()} (${fortune.topic})`,
+          `“${fortune.wish}”`,
+          `✨ Gợi ý đầu năm: ${fortune.tip}`,
+          `🍀 Con số may mắn: ${fortune.number}`
+        ].join("\n");
+      }
+
+      function renderFortune(fortune) {
+        currentFortune = fortune;
+        elTopic.textContent = fortune.topic;
+        elIndex.textContent = `Quẻ số ${String(fortune.id).padStart(2, "0")}`;
+        elName.textContent = fortune.name;
+        elWish.textContent = `“${fortune.wish}”`;
+        elTip.textContent = fortune.tip;
+        elNumber.textContent = fortune.number;
+
+        const timeLabel = formatClaimTime(claimedAt);
+        elProgress.textContent = timeLabel
+          ? `Quẻ độc bản đầu xuân 2027 • Đã nhận lúc ${timeLabel}`
+          : "Quẻ độc bản đầu xuân 2027 • Mỗi người chỉ gieo 1 lần";
+
+        stageResult.style.animation = "none";
+        void stageResult.offsetWidth;
+        stageResult.style.animation = "";
+      }
+
+      function openFirstFortune() {
+        if (isAnimating) return;
+
+        // Kiểm tra lại phòng trường hợp đã mở ở tab khác
+        const existing = loadSavedClaim();
+        if (existing) {
+          claimedAt = existing.time;
+          stageIntro.classList.add("hidden");
+          stageResult.classList.remove("hidden");
+          renderFortune(existing.fortune, true);
+          showToast("Bạn đã nhận quẻ đầu xuân 2027 rồi!");
+          return;
+        }
+
+        isAnimating = true;
+        playChime();
+        // Rung nhẹ phản hồi trên điện thoại hỗ trợ
+        if (navigator.vibrate) {
+          try { navigator.vibrate([25, 35, 55]); } catch (_) {}
+        }
+        envelopeTrigger.classList.add("shaking");
+
+        setTimeout(() => {
+          const rect = envelopeTrigger.getBoundingClientRect();
+          spawnFireworkBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 32);
+          spawnFireworkBurst(W * 0.25, H * 0.28, 16);
+          spawnFireworkBurst(W * 0.75, H * 0.26, 16);
+
+          const fortune = drawRandomFortuneOnce();
+          saveClaim(fortune);
+
+          stageIntro.classList.add("hidden");
+          stageResult.classList.remove("hidden");
+          renderFortune(fortune, false);
+          envelopeTrigger.classList.remove("shaking");
+          isAnimating = false;
+        }, 520);
+      }
+
+      // Sao chép lời chúc (tương thích tốt với trình duyệt trong Zalo/Messenger/iOS)
+      async function copyCurrentFortune() {
+        if (!currentFortune) return;
+        const text = buildShareText(currentFortune);
+
+        try {
+          if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(text);
+          } else {
+            const ta = document.createElement("textarea");
+            ta.value = text;
+            ta.style.position = "fixed";
+            ta.style.opacity = "0";
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand("copy");
+            document.body.removeChild(ta);
+          }
+          showToast("✓ Đã sao chép lời chúc!");
+        } catch (_) {
+          showToast("Không thể tự động sao chép, bạn hãy chọn và chép thủ công nhé.");
+        }
+      }
+
+      // Chia sẻ trực tiếp trên điện thoại (Web Share API kèm ảnh thiệp nếu hỗ trợ)
+      async function shareCurrentFortune() {
+        if (!currentFortune) return;
+        const text = buildShareText(currentFortune);
+
+        if (navigator.share) {
+          try {
+            const dataUrl = generateGreetingCardImage(currentFortune);
+            const blob = await (await fetch(dataUrl)).blob();
+            const file = new File(
+              [blob],
+              `Que-May-Man-2027-${String(currentFortune.id).padStart(2, "0")}.png`,
+              { type: "image/png" }
+            );
+
+            if (navigator.canShare && navigator.canShare({ files: [file] })) {
+              await navigator.share({
+                title: "Quẻ May Mắn Đầu Xuân 2027",
+                text,
+                files: [file]
+              });
+              return;
+            }
+          } catch (err) {
+            if (err && err.name === "AbortError") return;
+          }
+
+          try {
+            await navigator.share({
+              title: "Quẻ May Mắn Đầu Xuân 2027",
+              text
+            });
+            return;
+          } catch (err) {
+            if (err && err.name === "AbortError") return;
+          }
+        }
+
+        // Fallback nếu trình duyệt không hỗ trợ Web Share
+        await copyCurrentFortune();
+      }
+
+      /* =========================================================
+       * 6. TẠO ẢNH THIỆP CHẤT LƯỢNG CAO (HTML5 CANVAS - 0 PHỤ THUỘC)
+       * ========================================================= */
+      function wrapText(context, text, maxWidth) {
+        const words = text.split(" ");
+        const lines = [];
+        let line = "";
+        for (let i = 0; i < words.length; i++) {
+          const testLine = line ? line + " " + words[i] : words[i];
+          if (context.measureText(testLine).width > maxWidth && line) {
+            lines.push(line);
+            line = words[i];
+          } else {
+            line = testLine;
+          }
+        }
+        if (line) lines.push(line);
+        return lines;
+      }
+
+      function drawRoundedRect(c, x, y, w, h, r) {
+        c.beginPath();
+        c.moveTo(x + r, y);
+        c.arcTo(x + w, y, x + w, y + h, r);
+        c.arcTo(x + w, y + h, x, y + h, r);
+        c.arcTo(x, y + h, x, y, r);
+        c.arcTo(x, y, x + w, y, r);
+        c.closePath();
+      }
+
+      function generateGreetingCardImage(fortune) {
+        const cCanvas = document.createElement("canvas");
+        const cw = 1080;
+        const ch = 1520;
+        cCanvas.width = cw;
+        cCanvas.height = ch;
+        const c = cCanvas.getContext("2d");
+
+        // Nền đỏ thẫm gradient
+        const bgGrad = c.createRadialGradient(cw * 0.5, ch * 0.28, 60, cw * 0.5, ch * 0.5, ch * 0.78);
+        bgGrad.addColorStop(0, "#97141c");
+        bgGrad.addColorStop(0.5, "#64080e");
+        bgGrad.addColorStop(1, "#330205");
+        c.fillStyle = bgGrad;
+        c.fillRect(0, 0, cw, ch);
+
+        // Hào quang vàng dịu phía trên
+        const glow = c.createRadialGradient(cw * 0.5, 290, 20, cw * 0.5, 290, 420);
+        glow.addColorStop(0, "rgba(243, 206, 116, 0.22)");
+        glow.addColorStop(1, "rgba(243, 206, 116, 0)");
+        c.fillStyle = glow;
+        c.fillRect(0, 0, cw, ch);
+
+        // Vẽ vài cánh hoa đào/mai & hạt lấp lánh trang trí trên thiệp
+        const decoPetals = [
+          [140, 190, 14, "#ff9eb5", 0.5],
+          [940, 230, 16, "#f8d36a", -0.6],
+          [170, 1280, 15, "#f8d36a", 0.8],
+          [910, 1240, 14, "#ff9eb5", -0.4],
+          [860, 440, 11, "#f8d36a", 1.1],
+          [210, 480, 11, "#ff9eb5", -1.0]
+        ];
+        decoPetals.forEach(([x, y, s, col, rot]) => {
+          c.save();
+          c.translate(x, y);
+          c.rotate(rot);
+          c.globalAlpha = 0.6;
+          c.fillStyle = col;
+          c.beginPath();
+          c.ellipse(0, 0, s * 0.55, s, 0, 0, Math.PI * 2);
+          c.fill();
+          c.restore();
+        });
+
+        // Viền ngoài & viền trong vàng kim
+        c.strokeStyle = "rgba(243, 206, 116, 0.72)";
+        c.lineWidth = 4;
+        drawRoundedRect(c, 52, 52, cw - 104, ch - 104, 34);
+        c.stroke();
+
+        c.strokeStyle = "rgba(243, 206, 116, 0.34)";
+        c.lineWidth = 2;
+        drawRoundedRect(c, 74, 74, cw - 148, ch - 148, 22);
+        c.stroke();
+
+        // 4 góc hoa văn
+        const corners = [
+          [94, 94, 1, 1],
+          [cw - 94, 94, -1, 1],
+          [94, ch - 94, 1, -1],
+          [cw - 94, ch - 94, -1, -1]
+        ];
+        corners.forEach(([x, y, sx, sy]) => {
+          c.save();
+          c.translate(x, y);
+          c.scale(sx, sy);
+          c.strokeStyle = "#f3ce74";
+          c.lineWidth = 3;
+          c.beginPath();
+          c.moveTo(0, 44);
+          c.lineTo(0, 0);
+          c.lineTo(44, 0);
+          c.stroke();
+          c.fillStyle = "#f3ce74";
+          c.beginPath();
+          c.arc(14, 14, 4, 0, Math.PI * 2);
+          c.fill();
+          c.restore();
+        });
+
+        // Huy hiệu Xuân Đinh Mùi
+        c.textAlign = "center";
+        c.fillStyle = "#f3ce74";
+        c.font = '600 28px "Be Vietnam Pro", sans-serif';
+        c.fillText("✦  XUÂN ĐINH MÙI 2027  ✦", cw / 2, 165);
+
+        // Tiêu đề chính
+        const titleGrad = c.createLinearGradient(0, 200, 0, 285);
+        titleGrad.addColorStop(0, "#fff4c9");
+        titleGrad.addColorStop(0.5, "#f3ce74");
+        titleGrad.addColorStop(1, "#cf962e");
+        c.fillStyle = titleGrad;
+        c.font = '800 58px "Playfair Display", Georgia, serif';
+        c.fillText("CHÚC MỪNG NĂM MỚI 2027", cw / 2, 255);
+
+        // Dòng phụ
+        c.fillStyle = "#f2d8a8";
+        c.font = '500 30px "Be Vietnam Pro", sans-serif';
+        c.fillText("QUẺ MAY MẮN ĐẦU XUÂN", cw / 2, 315);
+
+        // Đường ngăn cách
+        c.strokeStyle = "rgba(243, 206, 116, 0.5)";
+        c.lineWidth = 2;
+        c.beginPath();
+        c.moveTo(cw / 2 - 170, 355);
+        c.lineTo(cw / 2 + 170, 355);
+        c.stroke();
+
+        // Chủ đề & Số quẻ
+        c.fillStyle = "rgba(243, 206, 116, 0.14)";
+        drawRoundedRect(c, cw / 2 - 210, 405, 420, 58, 29);
+        c.fill();
+        c.strokeStyle = "rgba(243, 206, 116, 0.45)";
+        c.lineWidth = 1.5;
+        c.stroke();
+        c.fillStyle = "#fff1c1";
+        c.font = '600 26px "Be Vietnam Pro", sans-serif';
+        c.fillText(
+          `${fortune.topic.toUpperCase()}  •  QUẺ SỐ ${String(fortune.id).padStart(2, "0")}`,
+          cw / 2,
+          444
+        );
+
+        // Tên quẻ nổi bật
+        c.fillStyle = titleGrad;
+        c.font = '800 82px "Playfair Display", Georgia, serif';
+        c.fillText(fortune.name.toUpperCase(), cw / 2, 565);
+
+        // Khung câu chúc
+        c.fillStyle = "rgba(42, 3, 6, 0.56)";
+        drawRoundedRect(c, 120, 625, cw - 240, 380, 26);
+        c.fill();
+        c.strokeStyle = "rgba(243, 206, 116, 0.28)";
+        c.lineWidth = 2;
+        c.stroke();
+
+        c.fillStyle = "#fff8ea";
+        c.font = '600 40px "Playfair Display", Georgia, serif';
+        const wishLines = wrapText(c, `“${fortune.wish}”`, cw - 330);
+        const lineH = 60;
+        const startY = 625 + (380 - wishLines.length * lineH) / 2 + 44;
+        wishLines.forEach((line, idx) => {
+          c.fillText(line, cw / 2, startY + idx * lineH);
+        });
+
+        // Hộp Gợi ý & Con số may mắn
+        c.fillStyle = "rgba(243, 206, 116, 0.1)";
+        drawRoundedRect(c, 120, 1055, cw - 240, 265, 24);
+        c.fill();
+        c.strokeStyle = "rgba(243, 206, 116, 0.34)";
+        c.lineWidth = 2;
+        c.stroke();
+
+        c.fillStyle = "#f3ce74";
+        c.font = '700 26px "Be Vietnam Pro", sans-serif';
+        c.fillText("✦ GỢI Ý HÀNH ĐỘNG ĐẦU NĂM", cw / 2, 1110);
+
+        c.fillStyle = "#fff5e1";
+        c.font = '500 31px "Be Vietnam Pro", sans-serif';
+        const tipLines = wrapText(c, fortune.tip, cw - 330);
+        tipLines.slice(0, 2).forEach((line, idx) => {
+          c.fillText(line, cw / 2, 1162 + idx * 44);
+        });
+
+        c.fillStyle = "#f3ce74";
+        c.font = '700 28px "Be Vietnam Pro", sans-serif';
+        c.fillText(`CON SỐ MAY MẮN:  ${fortune.number}`, cw / 2, 1280);
+
+        // Dòng chân thiệp
+        c.fillStyle = "rgba(242, 216, 168, 0.72)";
+        c.font = '500 24px "Be Vietnam Pro", sans-serif';
+        c.fillText("An Khang Thịnh Vượng • Vạn Sự Như Ý • 2027", cw / 2, 1412);
+
+        return cCanvas.toDataURL("image/png");
+      }
+
+      function openCardModal() {
+        if (!currentFortune) return;
+        latestCardDataUrl = generateGreetingCardImage(currentFortune);
+        previewImg.src = latestCardDataUrl;
+        modalEl.classList.add("open");
+      }
+
+      function downloadCardImage() {
+        if (!latestCardDataUrl || !currentFortune) return;
+        const link = document.createElement("a");
+        link.href = latestCardDataUrl;
+        link.download = `Que-May-Man-2027-${String(currentFortune.id).padStart(2, "0")}.png`;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        showToast("✓ Đã lưu ảnh thiệp 2027!");
+      }
+
+      function closeCardModal() {
+        modalEl.classList.remove("open");
+      }
+
+      // Gắn sự kiện
+      btnOpen.addEventListener("click", openFirstFortune);
+      envelopeTrigger.addEventListener("click", openFirstFortune);
+      envelopeTrigger.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          openFirstFortune();
+        }
+      });
+
+      btnShare.addEventListener("click", shareCurrentFortune);
+      btnCopy.addEventListener("click", copyCurrentFortune);
+      btnSave.addEventListener("click", openCardModal);
+      btnDownloadImg.addEventListener("click", downloadCardImage);
+      btnCloseModal.addEventListener("click", closeCardModal);
+
+      modalEl.addEventListener("click", (e) => {
+        if (e.target === modalEl) closeCardModal();
+      });
+
+      soundToggle.addEventListener("click", () => {
+        soundEnabled = !soundEnabled;
+        iconSoundOn.classList.toggle("hidden", !soundEnabled);
+        iconSoundOff.classList.toggle("hidden", soundEnabled);
+        showToast(soundEnabled ? "Đã bật âm thanh" : "Đã tắt âm thanh");
+      });
+
+      // Tự động kiểm tra khi mở trang: nếu đã quét/gieo quẻ trước đó thì hiển thị lại đúng quẻ đã nhận
+      const savedClaim = loadSavedClaim();
+      if (savedClaim) {
+        claimedAt = savedClaim.time;
+        stageIntro.classList.add("hidden");
+        stageResult.classList.remove("hidden");
+        renderFortune(savedClaim.fortune, true);
+      }
+    })();
+  </script>
+</body>
+</html>
