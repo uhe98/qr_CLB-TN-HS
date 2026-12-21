@@ -569,14 +569,14 @@
       font-weight: 600;
     }
 
-    /* Gợi ý hành động & con số may mắn */
+    /* Gợi ý hành động đầu năm */
     .lucky-grid {
       width: 100%;
       display: grid;
-      grid-template-columns: 1fr auto;
+      grid-template-columns: 1fr;
       gap: 10px;
       margin-bottom: 18px;
-      text-align: left;
+      text-align: center;
     }
 
     .lucky-item {
@@ -1096,10 +1096,6 @@
             <div class="lucky-item">
               <span class="lucky-label">✦ Gợi ý đầu năm</span>
               <p id="fortune-tip" class="lucky-value"></p>
-            </div>
-            <div class="lucky-item lucky-num-box">
-              <span class="lucky-label">Số may mắn</span>
-              <span id="fortune-number" class="lucky-number">68</span>
             </div>
           </div>
 
@@ -1914,7 +1910,6 @@
       const elName = document.getElementById("fortune-name");
       const elWish = document.getElementById("fortune-wish");
       const elTip = document.getElementById("fortune-tip");
-      const elNumber = document.getElementById("fortune-number");
       const elProgress = document.getElementById("progress-hint");
 
       const toastEl = document.getElementById("toast");
@@ -1939,8 +1934,7 @@
           "🧧 TDU - THẮP SÁNG HÀNH TRÌNH MỚI 2027 — TRƯỜNG ĐẠI HỌC THÀNH ĐÔNG",
           `✦ Quẻ: ${fortune.name.toUpperCase()} (${fortune.topic})`,
           `“${fortune.wish}”`,
-          `✨ Gợi ý đầu năm: ${fortune.tip}`,
-          `🍀 Con số may mắn: ${fortune.number}`
+          `✨ Gợi ý đầu năm: ${fortune.tip}`
         ].join("\n");
       }
 
@@ -1960,7 +1954,6 @@
         elName.textContent = fortune.name;
         elWish.textContent = `“${fortune.wish}”`;
         elTip.textContent = fortune.tip;
-        elNumber.textContent = fortune.number;
 
         const remaining = Math.max(0, MAX_OPENS - opensUsed);
         elProgress.textContent = remaining > 0
@@ -2334,28 +2327,25 @@
           c.fillText(line, cw / 2, startY + idx * lineH);
         });
 
-        // Hộp Gợi ý & Con số may mắn
+        // Hộp Gợi ý đầu năm
         c.fillStyle = "rgba(243, 206, 116, 0.1)";
-        drawRoundedRect(c, 120, 1068, cw - 240, 255, 24);
+        drawRoundedRect(c, 120, 1086, cw - 240, 220, 24);
         c.fill();
         c.strokeStyle = "rgba(243, 206, 116, 0.34)";
         c.lineWidth = 2;
         c.stroke();
 
         c.fillStyle = "#f3ce74";
-        c.font = '700 26px "Be Vietnam Pro", sans-serif';
-        c.fillText("✦ GỢI Ý HÀNH ĐỘNG ĐẦU NĂM", cw / 2, 1122);
+        c.font = '700 28px "Be Vietnam Pro", sans-serif';
+        c.fillText("✦ GỢI Ý HÀNH ĐỘNG ĐẦU NĂM", cw / 2, 1152);
 
         c.fillStyle = "#fff5e1";
-        c.font = '500 30px "Be Vietnam Pro", sans-serif';
+        c.font = '500 32px "Be Vietnam Pro", sans-serif';
         const tipLines = wrapText(c, fortune.tip, cw - 330);
+        const tipStartY = tipLines.length > 1 ? 1212 : 1230;
         tipLines.slice(0, 2).forEach((line, idx) => {
-          c.fillText(line, cw / 2, 1172 + idx * 42);
+          c.fillText(line, cw / 2, tipStartY + idx * 46);
         });
-
-        c.fillStyle = "#f3ce74";
-        c.font = '700 28px "Be Vietnam Pro", sans-serif';
-        c.fillText(`CON SỐ MAY MẮN:  ${fortune.number}`, cw / 2, 1286);
 
         // Dòng chân thiệp
         c.fillStyle = "rgba(242, 216, 168, 0.72)";
